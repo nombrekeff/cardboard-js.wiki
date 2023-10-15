@@ -1,4 +1,3 @@
-## Tags
 
 The core concept for Cardboard is the class `CTag`. It's designed so you don't need to use this class directly. 
 But you might need to type something if you write with TS, so it's good to know it exists. 
