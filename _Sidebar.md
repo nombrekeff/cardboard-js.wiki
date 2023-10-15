@@ -10,5 +10,5 @@
 * [State](./State)
 * [Conditionals](./Conditionals)
 * [Reusable Component](./Reusable-Components)
-  * [Lifecycle](./Reusable-Components#lifecycle)
+  * [Lifecycle Events](./Reusable-Components#lifecycle-events)
 * [Tweening](./Tweening)
