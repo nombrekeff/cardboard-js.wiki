@@ -1,2 +1,2 @@
-> **This Wiki is a work in progress, it's just me doing everything around here :P**
+> **This Wiki is a work in progress, it's just me doing everything around here :P**  
 > If you read this and have some free time, and want to spend it helping me with the wiki or anything else, you're more than welcome!
