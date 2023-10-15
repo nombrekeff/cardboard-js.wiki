@@ -79,11 +79,12 @@ attached().append(Counter());
 The example above showcases a few of the basic aspects of Cardboard. Next, you'll find a list of resources and guides for more advanced topics
 
 #### Further learning
+* [Tags](https://github.com/nombrekeff/cardboard-js/wiki/Tags)
 * [Attaching](https://github.com/nombrekeff/cardboard-js/wiki/Attaching)
 * [State](./State)
-* [Lifecycle](./Lifecycle)
-* [Conditionals](./Conditionals)
 * [Reusable Components](./Reusable-Components)
+  * [Lifecycle Events](./Reusable-Components#lifecycle-events)
+* [Conditionals](./Conditionals)
 * [Tweening](./Tweening)
 
 * **Check the [Examples](/Examples) section to view more examples**
