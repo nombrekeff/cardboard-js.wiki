@@ -78,7 +78,7 @@ attached().append(Counter());
 
 The example above showcases a few of the basic aspects of Cardboard. Next, you'll find a list of resources and guides for more advanced topics
 
-#### Further learning
+#### Further learning
 * [Attaching](#attaching)
 * [State](#state)
 * [Lifecycle](#lifecycle)
