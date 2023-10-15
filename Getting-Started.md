@@ -80,11 +80,11 @@ The example above showcases a few of the basic aspects of Cardboard. Next, you'l
 
 #### Further learning
 * [Attaching](https://github.com/nombrekeff/cardboard-js/wiki/Attaching)
-* [State](/State)
-* [Lifecycle](/Lifecycle)
-* [Conditionals](/Conditionals)
-* [Reusable Components](/Reusable-Components)
-* [Tweening](/Tweening)
+* [State](./State)
+* [Lifecycle](./Lifecycle)
+* [Conditionals](./Conditionals)
+* [Reusable Components](./Reusable-Components)
+* [Tweening](./Tweening)
 
 * **Check the [Examples](/Examples) section to view more examples**
 * **Check the [Documentation](https://nombrekeff.github.io/cardboard-js/)**
