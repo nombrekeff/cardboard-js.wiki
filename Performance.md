@@ -1,0 +1,3 @@
+The project is still in early development and is very small. But I don't think it'll become much bigger. I've also not done proper benchmarks, but from some initial tests, it's very fast, very very fast. I've compared it to svelte and vanJS and it's 170% faster than svelte and a bit faster than VanJS at first glance. 
+
+For v1.0.0 I will try to make benchmarks and give a better report on performance. 
