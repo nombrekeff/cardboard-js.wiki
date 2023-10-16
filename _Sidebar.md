@@ -13,3 +13,6 @@
 * [Reusable Component](./Reusable-Components)
   * [Lifecycle Events](./Reusable-Components#lifecycle-events)
 * [Tweening](./Tweening)
+
+### Contributing
+* [Guide](./Contributing-Guide)
