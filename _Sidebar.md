@@ -3,6 +3,7 @@
 ### Basic
 * [Getting Started](./Getting-Started)
 * [Examples](./Examples)
+* [Performance](./Performance)
 
 ### Concepts
 * [Tags](./Tags)
