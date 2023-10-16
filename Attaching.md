@@ -52,6 +52,7 @@ p.attach("I'm now inside wrapper!");
 ```
 
 
-➡️ Next: [State](./State)
-
+➡️ Next: [State](./State).  
+➡️ Next: [Reusable Components](./Reusable-Components).  
+➡️ Next: [Conditionals](./Conditionals).  
 
