@@ -14,5 +14,5 @@
   * [Lifecycle Events](./Reusable-Components#lifecycle-events)
 * [Tweening](./Tweening)
 
-### Contributing
+### Contributing
 * [Guide](./Contributing-Guide)
