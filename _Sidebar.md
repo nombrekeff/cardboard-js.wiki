@@ -1,11 +1,11 @@
 ## [Cardboard](./)
 
-### Basic
+### [Basic](./Getting-Started)
 * [Getting Started](./Getting-Started)
 * [Examples](./Examples)
 * [Performance](./Performance)
 
-### Concepts
+### [Concepts](./Tags)
 * [Tags](./Tags)
 * [Attaching](./Attaching)
 * [State](./State)
@@ -14,7 +14,7 @@
   * [Lifecycle Events](./Reusable-Components#lifecycle-events)
 * [Tweening](./Tweening)
 
-### Development
+### [Development](./Development-Guide)
 * [Setting up for Develpment](./Development-Guide)
 * [Contributing Guide](./Contributing-Guide)
 
