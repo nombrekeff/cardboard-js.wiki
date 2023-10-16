@@ -1,3 +1,6 @@
+
+> **WORK IN PROGRESS** If you have any doubt, please make sure to contact me. 
+
 ### Working on Issues
 
 If you find an issue you want to help with, first check that no one is already assigned. If it's not, leave a comment indicating that you want to work on it and after having a small conversation and resolving any doubts you might have, I will assign that issue to you so you can start working on it. 
