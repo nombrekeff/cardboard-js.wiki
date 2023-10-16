@@ -42,3 +42,5 @@ p.attach('Hello!');
 ```
 
 ➡️ Next: [Attaching](./Attaching)
+➡️ Next: [State](./State)
+➡️ Next: [Reusable Components](./Reusable-Components)
