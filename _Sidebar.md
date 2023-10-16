@@ -15,7 +15,7 @@
 * [Tweening](./Tweening)
 
 ### Development
-* [Setting up for Develpment](./Contributing-Guide)
+* [Setting up for Develpment](./Development-Guide)
 * [Contributing Guide](./Contributing-Guide)
 
 
