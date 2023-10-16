@@ -32,10 +32,13 @@ div().prepend(
   p('Hello!')
 );
 ```
-* Attaching to attached tags. By calling `.attach`, the element will be added as a child of `div`. Read more about [Attaching](./Attaching).
+* Attaching to attached tags. By calling `.attach`, the element will be added as a child of `div`.  
+Read more about [Attaching](./Attaching).
 ```ts
 attach(div());
 
 p.attach('Hello!');
 p.attach('Hello!');
 ```
+
+➡️ Next: [Attaching](./Attaching)
