@@ -5,14 +5,14 @@ To be able to use tweens you must import the extension:
 import { makeTween, tweenTag, tween } from 'cardboard-js/dist/ext/tween.js';
 ```
 
-### `makeTween(opts)`
+### `makeTween(opts)`
 Creates the tween itself, which can be reused. It accepts a set of options for configuring the tween. Most importantly it lets you perform an action whenever the tween changes value by using the `update` callback option.
 
 
-### `tweenTag(tag: CTag, tween: (tag: CTag) => Tween)`
+### `tweenTag(tag: CTag, tween: (tag: CTag) => Tween)`
 This function will apply the tween to a tag. It receives a function that returns a tween as the second argument as opposed to the tween directly. This is done, to pass the tag that's supposed to be tweened to the update function.
 
-### `tween`
+### `tween`
 Reference to the whole tween.js library.
 
 
