@@ -46,3 +46,6 @@ p().text('Count is: $count', data);
 // Create a custom reaction to a state change, you can do modify the element inside the callback.
 div().consume(data.hide, (self, hide) => {});
 ```
+
+➡️ Next: [Conditionals](./Conditionals)
+
