@@ -47,5 +47,5 @@ p().text('Count is: $count', data);
 div().consume(data.hide, (self, hide) => {});
 ```
 
-➡️ Next: [Conditionals](./Conditionals)
-
+➡️ Next: [Reusable Components](./Reusable-Components).  
+➡️ Next: [Conditionals](./Conditionals).  
