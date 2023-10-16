@@ -23,7 +23,7 @@ npm run build
 npm run build:watch
 ```
 
-* For building the examples:
+* For building the examples ([`examples`](https://github.com/nombrekeff/cardboard-js/tree/main/examples) folder):
 ```
 npm run build:example
 npm run build:example:watch
