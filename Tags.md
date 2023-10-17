@@ -13,6 +13,7 @@ import { allTags } from 'cardboard-js';
 const { div, p } = allTags;
 div(p('Hello!'));
 ```
+> `allTags` contains all the known HTML elements. 
 
 A tag represents an element in the page. They can be a new element, or a wrapper over existing elements in the page.
 When you create a tag, it will not be added to the DOM unless you manually add them. This can be done in a few ways.
