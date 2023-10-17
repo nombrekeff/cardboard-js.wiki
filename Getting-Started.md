@@ -87,6 +87,6 @@ The example above showcases a few of the basic aspects of Cardboard. Next, you'l
 * [Conditionals](./Conditionals)
 * [Tweening](./Tweening)
 
-* **Check the [Examples](/Examples) section to view more examples**
+* **Check the [Examples](./Examples) section to view more examples**
 * **Check the [Documentation](https://nombrekeff.github.io/cardboard-js/)**
 
