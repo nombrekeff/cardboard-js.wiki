@@ -1,7 +1,7 @@
 
 Cardboard offers a very simple option for adding routing to your app. 
 
-### Basic Usage
+### Basic Usage
 
 It's very simple to create a router:
 ```ts
