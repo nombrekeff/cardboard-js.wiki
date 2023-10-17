@@ -53,6 +53,12 @@ But not:
 * `/user`
 * `/user/bob/test`
 
+Then when you want to consume the parameters:
+```ts
+const userId = router.query.get('id');
+```
+
+
 ### Query Parameters
 
 You can also get query parameters with the `router.query`, and set them when navigating 
