@@ -1,6 +1,8 @@
+### What are Tags?
 
-The core concept for Cardboard is the class `CTag`. It's designed so you don't need to use this class directly. 
-But you might need to type something if you write with TS, so it's good to know it exists. 
+The core concept for Cardboard is the **Tag**, internally represented by the class `CTag`. It's designed so you don't need to use this class directly. But you might need to add it as a type if you write with TS, so it's good to know it exists. 
+
+### Creating tags
 
 To create a CTag you can use the [`tag`](https://nombrekeff.github.io/cardboard-js/functions/tag.tag.html) function
 ```ts
@@ -14,6 +16,8 @@ const { div, p } = allTags;
 div(p('Hello!'));
 ```
 > `allTags` contains all the known HTML elements. 
+
+### Adding tags
 
 A tag represents an element in the page. They can be a new element, or a wrapper over existing elements in the page.
 When you create a tag, it will not be added to the DOM unless you manually add them. This can be done in a few ways.
@@ -41,6 +45,16 @@ attach(div());
 p.attach('Hello!');
 p.attach('Hello!');
 ```
+
+### Modifying tags
+You can [modify anything](https://github.com/nombrekeff/cardboard-js/wiki/Manipulating-Tags) from a tag as you would with HTML or JS, and a bit more. You can modify the text, if the element is present in the DOM or not, you can add styles, set attributes, add events, etc... You can also modify tags based on some [states](./State).
+
+```ts
+div("Some text")
+  .addStyle('color', 'green')
+  .clicked()
+``` 
+
 
 ➡️ Next: [Attaching](./Attaching).  
 ➡️ Next: [State](./State).  
