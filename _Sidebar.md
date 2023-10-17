@@ -7,6 +7,7 @@
 
 ### [Up to the waste!](./Tags)
 * [Tags](./Tags)
+  * [Manipulating Tags](./Manipulating-Tags)
 * [Attaching](./Attaching)
 * [State](./State)
 * [Conditionals](./Conditionals)
