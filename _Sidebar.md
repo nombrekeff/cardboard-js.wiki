@@ -3,7 +3,6 @@
 ### [Dip your toes](./Getting-Started)
 * [Getting Started](./Getting-Started)
 * [Examples](./Examples)
-* [Performance](./Performance)
 * [Technical Docs](https://nombrekeff.github.io/cardboard-js/)
 
 ### [Up to the waste!](./Tags)
@@ -19,6 +18,7 @@
 * [Tweening](./Tweening)
 * [Routing](./Routing)
 * [Lifecycle Events](./Reusable-Components#lifecycle-events)
+* [Performance](./Performance)
 
 ### [Develop](./Development-Guide)
 * [Setting up for Develpment](./Development-Guide)
