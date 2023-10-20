@@ -5,7 +5,7 @@ Cardboard offers a very simple option for adding routing to your app.
 
 It's very simple to create a router:
 ```ts
-import { makeRouter, router, Link } from './node_modules/cardboard-js/dist/ext/routing.js';
+import { makeRouter, router, Link } from 'cardboard-js/dist/ext/routing.js';
 
 const myRouter = makeRouter({
   rootParent: tag('(body)'),
