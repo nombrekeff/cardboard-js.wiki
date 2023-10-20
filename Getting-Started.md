@@ -16,6 +16,8 @@ Then you can import the package, like any other.
 
 ```ts
 import { tag, init, allTags } from 'cardboard-js';
+// OR
+import { tag, init, allTags } from './node_modules/cardboard-js/dist/cardboard.js';
 ```
 
 I recommend destructuring [allTags](), for cleaner code:
