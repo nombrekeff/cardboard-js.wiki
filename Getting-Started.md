@@ -35,9 +35,20 @@ const root = attach(tag('(body)'));
 
 By using the `tag` function and providing a **selector** (a **selector** is indicated by the parenthesis `(<selector>)`) we can create a tag that represents that element in the page. The selector can be any selector valid inside [`querySelector`](https://developer.mozilla.org/en-US/docs/Web/API/Document/querySelector).
 
-#### Attaching
+#### [Manipulation](https://github.com/nombrekeff/cardboard-js/wiki/Manipulating-Tags)
+There are several methods for modifying the attributes, styles, and classes of the associated HTML element. These methods are designed to make it easy to manipulate the appearance and behaviour of the element.
 
-We also call `attach` with the tag. This attached an element, which means that we can then add tags to it without needing a reference to the tag. There's a page about [Attaching](#attaching) with a better explanation. 
+```ts
+div().addClass('class1', 'class2');
+div().addStyle('color', 'red');
+```
+
+Go to the [Tag Manipulation Guide](https://github.com/nombrekeff/cardboard-js/wiki/Manipulating-Tags) page for a more in-depth explanation and docs.
+
+
+#### [Attaching](./Attaching)
+
+We also call `attach` with the tag. This attached an element, which means that we can then add tags to it without needing a reference to the tag. There's a page about [Attaching](./Attaching) with a better explanation. 
 
 But here's the basic overview. Take the last snippet, because we've attached the body, we can now do this:
 
@@ -82,6 +93,7 @@ The example above showcases a few of the basic aspects of Cardboard. Next, you'l
 
 #### Further learning
 * [Tags](https://github.com/nombrekeff/cardboard-js/wiki/Tags)
+  * [Tag Manipulation](https://github.com/nombrekeff/cardboard-js/wiki/Manipulating-Tags)
 * [Attaching](https://github.com/nombrekeff/cardboard-js/wiki/Attaching)
 * [State](./State)
 * [Reusable Components](./Reusable-Components)
