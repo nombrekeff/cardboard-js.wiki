@@ -1,4 +1,4 @@
-### What are Tags?
+### What are Tags?
 
 The core concept for Cardboard is the **Tag**, internally represented by the class `CTag`. It's designed so you don't need to use this class directly. But you might need to add it as a type if you write with TS, so it's good to know it exists. 
 
@@ -46,7 +46,7 @@ p.attach('Hello!');
 p.attach('Hello!');
 ```
 
-### Modifying tags
+### [Manipulating Tags](https://github.com/nombrekeff/cardboard-js/wiki/Manipulating-Tags)
 You can [modify anything](https://github.com/nombrekeff/cardboard-js/wiki/Manipulating-Tags) from a tag as you would with HTML or JS, and a bit more. You can modify the text, if the element is present in the DOM or not, you can add styles, set attributes, add events, etc... You can also modify tags based on some [states](./State).
 
 ```ts
@@ -55,6 +55,20 @@ div("Some text")
   .disabled()
   .addAttr('tooltip', 'hey!!')
 ``` 
+Take a look at [Manipulating Tags](https://github.com/nombrekeff/cardboard-js/wiki/Manipulating-Tags) for a more in-depth explanation.
+
+
+### [Managing Text](https://github.com/nombrekeff/cardboard-js/wiki/Managing-Text)
+Cardboard offers a few different ways of [managing text](https://github.com/nombrekeff/cardboard-js/wiki/Managing-Text).
+
+```ts
+const st = state({ count: 0 });
+div("Count: ", st.count);
+div().text("Count: $count", st);
+div(text("Count: $count", st));
+``` 
+Take a look at [Managing Text](https://github.com/nombrekeff/cardboard-js/wiki/Managing-Text) for a more in-depth explanation.
+
 
 ### Events
 Tags provide a flexible event-handling mechanism to manage interactions and respond to user actions. You can add event listeners to tag for a wide range of events, such as click, keypress, change, and more.
