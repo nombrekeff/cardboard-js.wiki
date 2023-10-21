@@ -10,7 +10,7 @@
   * [Manipulating Tags](./Manipulating-Tags)
   * [Conditionals](./Manipulating-Tags#conditional-element-manipulation-methods)
   * [Event Handling](./Event-Handling)
-  * [Text Templates](./Text-Templates)
+  * [Managing Text](./Managing-Text)
 * [Attaching](./Attaching)
 * [State](./State)
 * [Reusable Component](./Reusable-Components)
