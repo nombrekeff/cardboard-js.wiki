@@ -8,6 +8,7 @@
 ### [Up to the waste!](./Tags)
 * [Tags](./Tags)
   * [Manipulating Tags](./Manipulating-Tags)
+  * [Event Handling](./Event-Handling)
   * [Text Templates](./Text-Templates)
 * [Attaching](./Attaching)
 * [State](./State)
