@@ -8,11 +8,11 @@
 ### [Up to the waste!](./Tags)
 * [Tags](./Tags)
   * [Manipulating Tags](./Manipulating-Tags)
+  * [Conditionals](./Manipulating-Tags#conditional-element-manipulation-methods)
   * [Event Handling](./Event-Handling)
   * [Text Templates](./Text-Templates)
 * [Attaching](./Attaching)
 * [State](./State)
-* [Conditionals](./Conditionals)
 * [Reusable Component](./Reusable-Components)
 
 ### [Into the deep!]()
