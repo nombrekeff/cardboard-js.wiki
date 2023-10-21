@@ -52,8 +52,32 @@ You can [modify anything](https://github.com/nombrekeff/cardboard-js/wiki/Manipu
 ```ts
 div("Some text")
   .addStyle('color', 'green')
-  .clicked()
+  .disabled()
+  .addAttr('tooltip', 'hey!!')
 ``` 
+
+### Events
+Tags provide a flexible event-handling mechanism to manage interactions and respond to user actions. You can add event listeners to tag for a wide range of events, such as click, keypress, change, and more.
+
+```ts
+// Example 1: Adding a click event listener
+const button = tag('button');
+button.clicked((tag, evt) => {
+  console.log('Button clicked!');
+});
+
+// Example 2: Adding a keypress event listener for the Enter key
+const input = tag('input');
+input.keyPressed((tag, evt) => {
+  if (evt.key === 'Enter') {
+    console.log('Enter key pressed!');
+  }
+});
+```
+
+Take a look at the [Event Handling](https://github.com/nombrekeff/cardboard-js/wiki/Event-Handling) guide for more in-depth documentation.
+
+
 
 
 ➡️ Next: [Attaching](./Attaching).  
