@@ -5,86 +5,44 @@ Check out the [`examples`](https://github.com/nombrekeff/cardboard-js/tree/main/
 But here are a couple of examples that highlight what Cardboard can do:
 
 #### Clicker Example
+<details>
+
+<summary>Click for a breakdown of a simple Counter example</summary>
 
 ```ts
-let counterState = state({ count: 0 });
+const Counter = () => {
+  let counter = state({ count: 0 });
 
-button()
-  .consume(counterState.count, (self, count) => self.text(`Clicked ${count} times`))
-  .clicked((_) => counterState.count++);
+  return button()
+    .text(`Clicked $count times`, counter)
+    .addStyle('color', 'gray')
+    .stylesIf(counter.count, { color: 'black' }) // If count > 0, it will make the color black
+    .clicked((_) => counter.count++);
+};
+
+// Counter will be added to the body
+tag('(body)').append(Counter());
 ```
 
-Let me explain:
+1. We create a [Reusable Component](./Reusable-Component) `Counter`
+2. The Counter first declares a counter [`state`](./State). 
+3. We return a `button` [tag](./Tags) - this will create a button element in the page.
+4. We set some initial styles by using [`.addStyle`](./Manipulating-Tags)
+5. We conditionally set some styles by using [`.stylesIf`](./Manipulating-Tags#conditional-element-manipulation-methods) and passing in the count, and some styles.
+  5.1. `stylesIf` can receive any [Consumable](./Consumable#Intersecting). When the consumable changes, the styles will update accordingly.
+  5.2. If you want to do more concrete checks, like if the count is 2, take a look at how to [Intersect](./Consumable#Intersecting) consumers.
+6. Listen to `click` event on the button by calling the [`.clicked`](./Event-Handling) function.
+  6.1. When the button is clicked, increase the state count directly, like you do any variable.
+7. Finally, we append a `Counter` instance to the **body** element.
+  2.1 By padding in `(body)` we're saying that we want to select the tag from the page instead of creating one.
 
-```ts
-let counterState = state({ count: 0 });
-```
-Creates a [state](#state) that can be listened to, globally or per property: 
-```ts 
-counterState.changed((newState) => handleStateChange());
-counterState.count.changed((newValue) => handleValueChange());
-```  
-
-They can also be used to make tags react to state changes, as is explained below, where I explain `consume`.
-
-----
-
-```ts
-button()
-```
-Cardboard offers a list of `allTags`, which allows you to create [tags](#ctag-aka-tag) by calling the tagName as a function: i.e. `div()`, `p()`, `ul()`, etc...
-In the above snippet, `button()`, or any other tag method for that matter, generates an HTMLElement. But it's **not added directly** to the DOM. 
-You can manually add children `div().append(p())`, or if there's a tag attached, you can simply do: `p.attach()`. Check the [Attaching](#attaching) section for more information.
-
-----
-
-```ts
-button()
-  .consume(counterState.count, (self, count) => self.text(`Clicked ${count} times`))
-```
-the [`.consume`](https://nombrekeff.github.io/cardboard-js/classes/tag.CTag.html#consume) method, reacts to changes in the state, and triggers the **callback**.
-For example in the snippet above, whenever `counterState.count` changes, we set the **text** to `"Clicked ${count} times"`.
-The callback will automatically change the **innerContent** of the HTMLElement by using `.text()`.
-
-This can also be done in a simpler way by using [`text()`](https://nombrekeff.github.io/cardboard-js/functions/text.text.html) as seen in the sneak peek.
-Instead of using [`.consume`](https://nombrekeff.github.io/cardboard-js/classes/tag.CTag.html#consume), we can do it like this:
-
-```ts
-button(
-  text(`Clicked $count times`, counterState)
-);
-```
-> `text` will interpolate the variables (i.e. `$count`) in the string template, with the values in `counterState`. Whenever the property changes, it will update the text with the newly interpolated string. So, for better performance, if a property in the state is not referenced in the template and it changes, it will not update the template.
-> Passing in a state is optional, you can also create text nodes for later modifying.
-
-```ts
-const tnode = text(`I will not react to anything!`);
-div(tnode);
-tnode.nodeValue = 'But I can be later changed';
-```
-
-Additionally, this can also be done by using the `.text` method of the tag:
-```ts
-button().text(`Clicked $count times`, counterState);
-```
-> It's up to you to decide when to use each option!
-
-----
-
-```ts
-button()
-  .clicked((_) => counterState.count++);
-```
-The [`.clicked`](https://nombrekeff.github.io/cardboard-js/classes/tag.CTag.html#clicked) method will be called whenever the element is clicked. Quite straightforward!
-It's a shortcut for [`.on('click', callback)`](https://nombrekeff.github.io/cardboard-js/classes/tag.CTag.html#on), a couple of shorthands are provided. 
-If the event you want to listen to does not have a shorthand, you can either, leave an issue for me to add it, send a PR or just use `.on(evtName, callback);`.
-
-```ts
-button('Not clicked')
-  .on('click', (self, evt) => self.text('Clicked'));
-```
+</details>
 
 #### Todo Example
+<details>
+
+<summary>Click for a detailed explanation of a TODO app example</summary>
+
 ```ts
 const todos = state([]);
 const Todo = (value) => 
@@ -201,3 +159,4 @@ export function Input(options: Options = {}) {
 }
 ```
 > It basically simplifies the creation of an input element and adds some logic. 
+</details>
