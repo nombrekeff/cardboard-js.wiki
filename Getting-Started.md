@@ -20,6 +20,15 @@ import { tag, init, allTags } from 'cardboard-js';
 import { tag, init, allTags } from './node_modules/cardboard-js/dist/cardboard.js';
 ```
 
+#### Single file script
+If you just want to add it to your site and start using Cardboard, you can import the bundle file:
+```html
+<script src="node_modules/cardboard-js/dist/bundle/cardboard.bundle.js"></script>
+<script>
+const { div, p } = Carboard.allTags;
+</script>
+```
+
 I recommend destructuring [allTags](), for cleaner code:
 
 ```ts
