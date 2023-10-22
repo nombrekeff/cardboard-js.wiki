@@ -243,7 +243,36 @@ myElement.setDisabled(true);
 
 ### Conditional Element Manipulation Methods
 
-The `CTag` class provides a set of methods for conditionally modifying the appearance and behaviour of the associated HTML element based on specified conditions. These methods make it easy to add or remove classes, styles, text, and attributes to the element when certain conditions are met.
+The `CTag` class provides a set of methods for conditionally (or reactively) modifying the appearance and behaviour of the associated HTML element based on specified conditions. These methods make it easy to add or remove classes, styles, text, and attributes to the element when certain conditions are met.
+
+All methods that can be reactivelly modified end with **If** or **IfNot**. These methods work by listening to the [Consumable](./Consumables) that's passed in as an argument. Whenever the consumable changes, the properties/conditions will update.
+
+There's a list of premade conditionals, but you can create them by yourself by using `consume`.
+
+#### `consume`
+
+**Description**: Takes in a [Consumable](./Consumable) and a **callback**. The **callback** will be called any time the **consumable** changes. This is useful if there's no built-in condition available.
+
+- **Parameters**:
+  - `consumable` ([`Consumable<T>`](./Consumables)): A **consumable** object that represents a condition.
+  - `consumer` (`(self: CTag, newValue: T) => void`): A **callback** that will be called whenever the **consumable** changes.
+
+- **Returns**: The `CTag` instance for method chaining.
+
+- **Example**:
+
+```typescript
+const myElement = tag('div');
+const conditionState = state({ isActive: true });
+
+myElement.consume(conditionState.isActive, (self, active) => {
+    if(active) {
+        console.log('active!');
+    } else {
+        console.log('not active!');
+    }
+});
+```
 
 
 #### `classIf`
@@ -251,7 +280,7 @@ The `CTag` class provides a set of methods for conditionally modifying the appea
 **Description**: Add one or more CSS classes to the element when a specified consumable is truthy. Updates whenever the consumable changes.
 
 - **Parameters**:
-  - `consumable` (`Consumable<any>`): A consumable object that represents a condition.
+  - `consumable` ([`Consumable<any>`](./Consumables)): A consumable object that represents a condition.
   - `classes` (`string[] | ((self: CTag) => string[])`): An array of CSS classes or a function that returns an array of CSS classes to be added when the consumable is truthy.
 
 - **Returns**: The `CTag` instance for method chaining.
@@ -271,7 +300,7 @@ myElement.classIf(conditionState.isActive, ['active', 'highlighted']);
 **Description**: Remove one or more CSS classes from the element when a specified consumable is truthy. This is the opposite of `classIf`.
 
 - **Parameters**:
-  - `consumable` (`Consumable<any>`): A consumable object that represents a condition.
+  - `consumable` ([`Consumable<any>`](./Consumables)): A consumable object that represents a condition.
   - `classes` (`string[] | ((self: CTag) => string[])`): An array of CSS classes or a function that returns an array of CSS classes to be removed when the consumable is truthy.
 
 - **Returns**: The `CTag` instance for method chaining.
@@ -291,7 +320,7 @@ myElement.classIfNot(conditionState.isActive, ['active', 'highlighted']);
 **Description**: Add one or more CSS styles to the element when a specified consumable is truthy. Updates whenever the consumable changes.
 
 - **Parameters**:
-  - `consumable` (`Consumable<any>`): A consumable object that represents a condition.
+  - `consumable` ([`Consumable<any>`](./Consumables)): A consumable object that represents a condition.
   - `styles` (`StyleMap | ((self: CTag) => StyleMap)`): A map of CSS styles or a function that returns a map of CSS styles to be added when the consumable is truthy.
 
 - **Returns**: The `CTag` instance for method chaining.
@@ -311,7 +340,7 @@ myElement.styleIf(conditionState.isHighlighted, { color: 'blue', fontWeight: 'bo
 **Description**: Remove one or more CSS styles from the element when a specified consumable is truthy. This is the opposite of `styleIf`.
 
 - **Parameters**:
-  - `consumable` (`Consumable<any>`): A consumable object that represents a condition.
+  - `consumable` ([`Consumable<any>`](./Consumables)): A consumable object that represents a condition.
   - `styles` (`StyleMap | ((self: CTag) => StyleMap)`): A map of CSS styles or a function that returns a map of CSS styles to be removed when the consumable is truthy.
 
 - **Returns**: The `CTag` instance for method chaining.
@@ -331,10 +360,10 @@ myElement.styleIfNot(conditionState.isHighlighted, { color: 'blue', fontWeight: 
 **Description**: Add multiple CSS styles to the element when a specified consumable is truthy. Updates whenever the consumable changes.
 
 - **Parameters**:
-  - `consumable` (`Consumable<any>`): A consumable object that represents a condition.
+  - `consumable` ([`Consumable<any>`](./Consumables)): A consumable object that represents a condition.
   - `styles` (`StyleMap | ((self: CTag) => StyleMap)`): A map of CSS styles or a function that returns a map of CSS styles to be added when the consumable is truthy.
 
-- **Returns**: The `CTag` instance for method chaining.
+- **Returns**: The [`CTag`](./Tags) instance for method chaining.
 
 - **Example**:
 
@@ -354,10 +383,10 @@ myElement.stylesIf(conditionState.isActive, {
 **Description**: Remove multiple CSS styles from the element when a specified consumable is truthy. This is the opposite of `stylesIf`.
 
 - **Parameters**:
-  - `consumable` (`Consumable<any>`): A consumable object that represents a condition.
+  - `consumable` ([`Consumable<any>`](./Consumables)): A consumable object that represents a condition.
   - `styles` (`StyleMap | ((self: CTag) => StyleMap)`): A map of CSS styles or a function that returns a map of CSS styles to be removed when the consumable is truthy.
 
-- **Returns**: The `CTag` instance for method chaining.
+- **Returns**: The [`CTag`](./Tags) instance for method chaining.
 
 - **Example**:
 
@@ -376,9 +405,9 @@ myElement.stylesIfNot(conditionState.isHighlighted, {
 
 - **Description**: The `hideIf()` method hides the element associated with a CTag instance based on a condition. It takes a **consumable** as a condition, which determines whether to hide the element each time the consumable changes. If `invert` is set to true, the condition is inversed.
 - **Parameters**:
-  - `consumable` (`Consumable<boolean | number>`): A consumable object that represents a condition.
+  - `consumable` ([`Consumable<boolean | number>`](./Consumables)): A consumable object that represents a condition.
 
-- **Returns**: The `CTag` instance for method chaining.
+- **Returns**: The [`CTag`](./Tags) instance for method chaining.
 
 - **Example**
 ```ts
@@ -394,9 +423,9 @@ myTag.hideIfNot(conditions.hide);       // Hides when the condition is NOT met
 
 - **Description**: The `showIf()` method displays the element based on a condition. It takes a **consumable** as a condition, which determines whether to show the element each time the consumable changes. If `invert` is set to true, the condition is inversed.
 - **Parameters**:
-  - `consumable` (`Consumable<boolean | number>`): A consumable object that represents a condition.
+  - `consumable` ([`Consumable<boolean | number>`](./Consumables)): A consumable object that represents a condition.
 
-- **Returns**: The `CTag` instance for method chaining.
+- **Returns**: The [`CTag`](./Tags) instance for method chaining.
 
 - **Example**
 ```ts
@@ -411,11 +440,11 @@ myTag.showIfNot(conditions.show);    // Shows when the condition is NOT met
 
 #### `disableIf`
 
-- **Description**: The `disableIf()` method disables the element based on a condition. It takes a `consumable` as a condition, which determines whether to disable the element each time the consumable changes. If `invert` is set to true, the condition is inversed.
+- **Description**: The `disableIf()` method disables the element based on a condition. It takes a [`consumable`](./Consumables) as a condition, which determines whether to disable the element each time the consumable changes. If `invert` is set to true, the condition is inversed.
 - **Parameters**:
-  - `consumable` (`Consumable<boolean | number>`): A consumable object that represents a condition.
+  - `consumable` ([`Consumable<boolean | number>`](./Consumables)): A consumable object that represents a condition.
 
-- **Returns**: The `CTag` instance for method chaining.
+- **Returns**: The [`CTag`](./Tags) instance for method chaining.
 
 - **Example**
 ```ts
@@ -427,6 +456,3 @@ myTag.disableIf(conditions.disable, true); // Disable element when the condition
 myTag.disableIfNot(conditions.disable);    // Disable element when the condition is NOT met
 ```
 
-
-
-These methods allow you to conditionally apply or remove CSS classes and styles to an element based on the state of a consumable object.
