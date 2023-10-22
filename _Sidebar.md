@@ -12,6 +12,7 @@
   * [Conditionals](./Manipulating-Tags#conditional-element-manipulation-methods)
   * [Event Handling](./Event-Handling)
 * [Attaching](./Attaching)
+* [Consumables](./Consumables)
 * [State](./State)
 * [Reusable Component](./Reusable-Components)
 
