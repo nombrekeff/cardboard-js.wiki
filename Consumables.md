@@ -1,5 +1,5 @@
 
-`Consumables` are custom objects that hold a value, can be listened for changes, and can dispatch new values. `Consumables` are used across Cardboard for different things. The [State](./State) properties are with `Consumables`, for example. `Consumables` can also be used to conditionally manipulate tags, from updating text, to conditionally setting styles. `Consumables` can also be ["intersected"](#intersecting), which means creating a new `Consumable` that updates its value based on another `Consumable`.
+`Consumables` are custom objects that hold a value, can be listened for changes, and can dispatch new values. They are used across Cardboard for different things. The [State](./State) properties work with `Consumables`, for example. They can also be used to conditionally manipulate tags, from updating text, to conditionally setting styles, and they can be ["intersected"](#intersecting), which means creating a new `Consumable` that updates its value based on another `Consumable`.
 
 **NOTE:** In many cases using [**State**](./State) will be preferable to using raw Consumables. 
 
