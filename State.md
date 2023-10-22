@@ -1,6 +1,4 @@
-Certainly! Here is the documentation for the provided code, including an introduction, table of contents, and a detailed explanation of how to use it, along with examples.
-
-## Introduction
+## State
 
 The `state` offers a way to create reactive objects that can be used with tags to build dynamic and responsive web apps. This documentation will guide you through the usage of the `state` function and its features.
 
