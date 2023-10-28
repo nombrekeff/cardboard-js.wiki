@@ -4,7 +4,7 @@
 Check out the [`examples`](https://github.com/nombrekeff/cardboard-js/tree/main/examples) folder for a variety of examples on how to use Cardboard. 
 But here are a couple of examples that highlight what Cardboard can do:
 
-#### Clicker Example
+#### Counter Example
 <details>
 
 <summary>Click for a breakdown of a simple Counter example</summary>
@@ -44,65 +44,76 @@ tag('(body)').append(Counter());
 <summary>Click for a detailed explanation of a TODO app example</summary>
 
 ```ts
-const todos = state([]);
-const Todo = (value) => 
-  li(value)
-    .clicked(
-      (self) => self.remove() && removeFromList(value, todos)
-    ); 
+const todos = listState<string>([]);
+
+const Todo = (todo) => li(todo)
+  .clicked(
+    (self) => todos.remove(todo)
+  ); 
 
 const list = ul(
-  p('There are no to-dos')
-    .hideIf(todos.length),
-).addAttrs({ id: 'list' });
+  p('There are no to-dos').hideIf(todos.length),
+  each(todos, Todo)
+);
 
 const addItem = (input) => {
-  const value = input.consumeValue;
-
-  if (value) {
-    list.append(Todo(value));
-    todos.push(value);
-  }
+  if(input.value) todos.add(input.consumeValue);
 };
 
-const itemInput = hinput({ 
+const itemInput = Input({ 
   placeholder: 'Enter item content', 
   submit: (self) => addItem(self),
 });
 
-attached().append(
-  itemInput, button('Add item').clicked(_ => addItem(itemInput)),
+init().append(
+  itemInput, 
+  button('Add item').clicked(_ => addItem(itemInput)),
   list,
 );
 ```
 
-Let me explain:
+Let me explain what going on.
+### 1. Creating state
+First we create a [`listState`](./State#liststate) to hold our list of items. [`listState`](./State#liststate) is a utility to simplify the handling of lists. It returns an object with a set of values and methods to manipulate the items, like adding, removing, etc...
+
+```ts
+const todos = listState<string>([]);
+```
+
+### 2. The Todo Component
+The next thing we do is to create a Todo component. It receives a todo item (a string in this example) and returns a `li`, that when clicked, it removed the item from the list of todos.
+```ts
+const Todo = (todo) => li(todo)
+  .clicked(
+    (self) => todos.remove(todo)
+  ); 
+```
+
+### 3. Creating the Todo List
+Now we need to create a list that will hold our todos. It will also show a text if there are no todos.
+
 ```ts
 const list = ul(
-  p('There are no items')
-    .hideIf(todos.length),
-).addAttrs({ id: 'list' });
+  p('There are no to-dos').hideIf(todos.length),
+  each(todos.list, Todo),
+);
 ```
-Creates a `ul` list, with an id of **"list"**. To that list a `p` tag is added as a child with the text _'There are no items'_. 
-The `p` tag will be hidden if there are items in the todos [`state`](https://nombrekeff.github.io/cardboard-js/functions/state.state.html). 
+* `hideIf` will hide the `p` if the todo list has any items. And will show it if there are. 
+  * It does not hide and show it, it removes/adds it to the DOM.
+* [`each`](./Logic) will create a new `Todo` for each todo in our list. We pass in the `todos.list` which is a [Consumable](./Consumables).
 
-[`hideIf`](https://nombrekeff.github.io/cardboard-js/classes/tag.CTag.html#hideIf) will listen to changes in `todos.length`.  
-If there are items (_`length > 0`_), the tag `p` will be hidden, removed from the DOM basically.  
-Whenever the length goes back to 0, it will be automatically added again to the DOM. It will even figure out exactly where to be added relative to its siblings and parent (i.e. _If a sibling before is also hidden, it will figure that out, and calculate its position based on that_). So you can show/hide without fear, and please let me know if you encounter any issues with this.
+### 4. Adding items
 
-----
-
+Adding items is very simple, as we've used `listState`. We can just call the `todos.add(item)` function.
 ```ts
-const addItem = (input: CTag) => {
-  const value = input.consumeValue;
-
-  if (value) {
-    list.append(Todo(value));
-    todos.push(value);
-  }
+const addItem = (input) => {
+  if(input.value) todos.add(input.consumeValue);
 };
 ```
-The `addItem` function will add a new `Todo` with the value of the passed **input**, if the input has a value. It will also add the value to the state.
+* `input.consumeValue` gets the value of the input, and clears it.
+
+### 5. New item input
+To be able to add new TODOs, we need an input field for that. Cardboard has some built-in components to simplify things (i.e. `Input`).
 
 ```ts
 const itemInput = Input({ 
@@ -110,53 +121,18 @@ const itemInput = Input({
   submit: (self) => addItem(self),
 });
 ```
-`Input` is a custom component (code showed further down) that makes working with inputs easier. It internally generates an `input` element, configured with the options provided.
-In this case, we set the **placeholder** and set the `submit` event, which will be triggered when the enter key is pressed.
+> `submit` is called, when the enter key is pressed.
 
-----
+### 6. Adding everything to the page
+
+The only thing left is to add everything to the page. This is done by first calling `init`, this returns a [Tag](./Tags) representing the `body` element in the page. Then we append the input, a button and the list.
 
 ```ts
-attached().append(
-  itemInput, button('Add item').clicked(_ => addItem(itemInput)),
+init().append(
+  itemInput, 
+  button('Add item').clicked(_ => addItem(itemInput)),
   list,
 );
 ```
 
-`attached()` returns the currently attached element (body by default), read more about it i nthe [Attaching](#attaching) section below.
-`.append()` adds items as children of the attached tag. You can append on any tag.
-`button` creates a new button, which will add an item when it's clicked.
-
-#### Component Example
-You can also create reusable components very easily, as you've seen previoulsy with the `Todo` item, or the `Counter` in the [Getting Started](#getting-started) section.
-But here is a more complex example, it's the component `Input` used in the todo example above.
-
-```ts
-export type Options = {
-  value?: string;
-  placeholder?: string;
-  tooltip?: string;
-  attach?: boolean;
-  change?: EventCallback<'change'>;
-  submit?: (tag: HoboTag, evt: Event) => void;
-};
-
-export function Input(options: Options = {}) {
-  const inputTag = options.attach == true ? input.attach() : input();
-
-  return inputTag.config({
-    attr: { tooltip: options.tooltip, placeholder: options.placeholder },
-    on: {
-      change: options.change,
-      submit: options.submit,
-      keypress: (tag, evt) => {
-        if (evt.key == 'Enter') {
-          options.submit(tag, evt);
-        }
-      },
-    },
-    value: options.value ?? '',
-  });
-}
-```
-> It basically simplifies the creation of an input element and adds some logic. 
 </details>

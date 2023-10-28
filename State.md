@@ -1,99 +1,151 @@
-## State
+## State <!-- omit in toc -->
 
-The `state` offers a way to create reactive objects that can be used with tags to build dynamic and responsive web apps. This documentation will guide you through the usage of the `state` function and its features.
+The `state` offers a way to create reactive values that can be used with tags to build dynamic and responsive web apps. This documentation will guide you through the usage of the `state` and `listState` function and its features.
 
-## Table of Contents
+## Table of Contents <!-- omit in toc -->
 
-- [Usage](#usage)
-  - [Creating a Reactive State](#creating-a-reactive-state)
-  - [Listening to State Changes](#listening-to-state-changes)
-  - [Modifying State](#modifying-state)
-  - [Conditional Rendering](#conditional-rendering)
-  - [Template Rendering](#template-rendering)
-  - [Nested State (Advanced)](#nested-state-advanced)
-- [Examples](#examples)
-  - [Basic Usage](#basic-usage)
-  - [Conditional Rendering](#conditional-rendering)
-  - [Template Rendering](#template-rendering)
-  - [Nested State](#nested-state)
+- [`state`](#state)
+  - [`utilities`](#utilities)
+    - [`stateAdd`](#stateadd)
+    - [`stateAddAt`](#stateaddat)
+    - [`stateRemove`](#stateremove)
+    - [`stateRemoveWhere`](#stateremovewhere)
+  - [Examples](#examples)
+    - [Single Value State](#single-value-state)
+    - [Object State](#object-state)
+    - [Using With Arrays](#using-with-arrays)
+    - [Conditional Rendering](#conditional-rendering)
+    - [Template Rendering](#template-rendering)
+- [`listState`](#liststate)
+  - [Example](#example)
+  - [Properties](#properties)
 
-## Usage
 
-The `state` function  is used to create a reactive state object. The function takes the following parameters:
+## `state`
+When you create a `state` , it creates a [Consumable](./Consumable). Consumables can then used across Cardboard for different things, take a look at the [Consumables](./Consumables) guide to get a better understanding on how they work.
 
-- `content` (required): An object or an array. Objects can be nested, and every property will be reactive. In arrays, the length will also be reactive.
-- `fn` (optional): A callback function that will be called whenever the state changes.
+### `utilities`
+There are a couple of utilities that can help with manipulating list states. 
 
-The `state` function returns an object with reactive properties and methods for managing reactivity in you apps. When creating a state with an array, you can use the array as normal, push, pop, splice, etc... You can also listen to changes in the length property directly, or the array itself. 
+#### `stateAdd`
+Add item to array `Consumable`. 
+```ts
+const myList = state([]);
+stateAdd(myList, 4); // Adds 4 to myList
+```
 
-### Properties are Consumables
-When you create a state for an object, every property becomes a [Consumable](./Consumable). Consumables can then used across Cardboard for different things, take a look at the [Consumables](./Consumables) guide to get a better understanding on how they work.
+#### `stateAddAt`
+Add item at index in array `Consumable`. 
+```ts
+const myList = state([]);
+stateAddAr(myList, 4, 2); // Adds 4 to myList at index 2
+```
 
-When creating an Array Consumable, the length property will also become a Consumable.
+#### `stateRemove`
+Remove item from array `Consumable`. 
+```ts
+const myList = state([1]);
+stateRemove(myList, 1); // Removes item 1 from myList
+```
 
-## Examples
+
+#### `stateRemoveWhere`
+Remove item from array `Consumable`. 
+```ts
+const myList = state([1]);
+stateRemove(myList, (item) => item == 1); // Removes item 1 from myList
+```
+
+### Examples
 
 Here are some examples of how to use the `state` function and work with reactive state:
 
-### Basic Usage
+#### Single Value State
+
+The simplest way of using the state is to make individual value states:
 
 ```javascript
-import { state } from './state.js';
+import { state } from 'cardboard-js/dist/cardboard.js';
 
-// Create a reactive state with an initial object
-const st = state({ count: 0 });
+const count = state(0);
 
 // Listen to changes in the entire state
-st.changed(() => {
-  console.log('State changed:', st);
-});
-
-// Listen to changes in a specific property
-st.count.changed(() => {
-  console.log('Count changed:', st.count);
+count.changed((count) => {
+  console.log('Count changed:', count);
 });
 
 // Modify the state and trigger change events
-st.count++; // Increment the count
-st.count = 3; // Set the count to 3
+count.value++; // Increment the count
+count.value = 3; // Set the count to 3
+count.dispatch(3); // Set the count to 3
 ```
 
-### Using With Arrays
-As mentioned above, you can create reactive arrays, and use it as any normal array.
+#### Object State
+You can create states with any value you like. For examples you can create a state with an object instead of a primitive.
+```ts
+import { state } from 'cardboard-js/dist/cardboard.js';
+
+const { value, changed } = state({ count: 0 });
+changed(({ count }) => { /* something in the object changed */ });
+
+value.count++;
+
+div('There are no items').hideIf(value.count); // Will be hidden when the list contains items
+```
+
+
+#### Using With Arrays
+As mentioned above, you can also create array states:
 
 ```ts
 const st = state([]);
-st.length.changed((newLength) => { /* length of array changed */ });
-st.push('abc'); // Triggers change
+st.value = [...st.value, 'new item'];
 
-div('There are no items').hideIf(st.length); // Will be hidden when the list contains items
+const hasItems = notEmpty(st);
+
+div('There are no items').hideIf(hasItems); // Will be hidden when the list contains items
+```
+> `notEmpty` is an intersector, this means it's a new consumable that updates it's value when the state `st` changes. It will tell you if the list is empty or not.  
+> Take a look at [Intersecting](./Consumables#built-in-intersectors) for a more detailed explanation.
+
+You can also use [`each`](./Logic#dynamic-list) to render lists dinamically.
+```ts
+const colors = ['red', 'orange', 'yellow', 'green', 'blue', 'indigo', 'violet'];
+
+div(
+    each(colors, (color) => 
+        button(color).addStyle('color', color)
+    )
+);
 ```
 
-### Conditional Rendering
+#### Conditional Rendering
 You can conditionally/reactively change properties and do certain actions with tags. Like hiding an element, adding classes, etc... Take a look at [Conditional Element Manipulation](https://github.com/nombrekeff/cardboard-js/wiki/Manipulating-Tags#conditional-element-manipulation-methods) for more detailed explanations.
 
-```javascript
-import { state } from './state.js';
+```ts
+import { state } from 'cardboard-js/dist/cardboard.js';
 
-const st = state({ isLoading: true });
+const isLoading = state(true);
 
 // Hide an element if isLoading is true
-div().hideIf(st.isLoading);
+div().hideIf(isLoading);
 
 // Disable an element if isLoading is true
-div().disableIf(st.isLoading);
+div().disableIf(isLoading);
 
 // Add class "loading" when isLoading is true, and add class "idle" when isLoading is false
 div()
-  .classIf(st.isLoading, ['loading'])
-  .classIfNot(st.isLoading, ['idle'])
+  .classIf(isLoading, ['loading'])
+  .classIfNot(isLoading, ['idle'])
+
+isLoading.value = false;
 ```
 
-### Template Rendering
-you can also reactively update text based on state. Take a look at [Managing Text](https://github.com/nombrekeff/cardboard-js/wiki/Managing-Text) for more detailed explanations.
+#### Template Rendering
+You can also use state to reactively update text. Take a look at [Managing Text](https://github.com/nombrekeff/cardboard-js/wiki/Managing-Text) for more detailed explanations.
 
 ```javascript
-import { state } from './state.js';
+import { state } from 'cardboard-js/dist/cardboard.js';
 
 const st = state({ count: 0 });
 
@@ -103,21 +155,40 @@ div().text('Count is: $count', st);
 div('Count is: ', st.count);
 ```
 
-### Nested State
-> This might be removed in the release version v1.0.0
 
-```javascript
-import { state } from './state.js';
+## `listState`
+For handling lists you can create a `listState`, which gives some extra utilities, like adding/removing items, getting the count (as a consumable), etc... It also makes items into [Consumables](./Consumables), this way you can interact with items in more complex ways.
 
-const nestedState = state({
-  outer: {
-    inner: {
-      value: 42,
-    },
-  },
-});
+List state returns a custom object instead of a Consumable. It contains a `list` with the data, the **length** (_as a [Consumable](./Consumables)_), and methods to modify the data. You can then use the `list` as explained [here](#using-with-arrays), and you can also **add** and **remove** items from the list.
 
-// Access and modify nested properties
-nestedState.outer.inner.value = 55;
-console.log(nestedState.outer.inner.value); // 55
+### Example
+```ts
+import { listState } from './state.js';
+
+const numbers = listState([1, 2]);
+div(
+  each(numbers.list, (n) => p(`item ${n}`))
+);
+
+numbers.add(3);
+numbers.remove(2);
+numbers.addAt(4, 3);
 ```
+> Any time the **numbers** change, `each` will update the content accordingly.
+
+### Properties
+
+Once you have created a reactive list using `listState`, you can use the following methods and properties to manage and access the list:
+
+1. **`add(item: T)`**: Adds an item to the end of the list.
+  - `item` (T): The item to add to the list.
+2. **`addAt(item: T, index: number)`**: Adds an item at a specific index in the list.
+  - `item` (T): The item to add to the list.
+  - `index` (number): The index at which to insert the item.
+3. **`remove(item: T)`**: Removes an item from the list based on the value.
+  - `item` (T): The item to remove from the list.
+4. **`removeWhere(cb: (item: T) => boolean)`**: Removes items from the list based on a provided condition.
+  - `cb` (Function): A callback function that returns `true` for items to be removed and `false` for items to be retained.
+5. **`list` (Property):** The underlying [Consumable](./Consumables). You can use this property to access the list directly.
+6. **`listValue` (Property):** A property that returns the current values of the reactive list as a regular array.
+7. **`length` (Property):** A [Consumable](./Consumables) representing the current length of the list.

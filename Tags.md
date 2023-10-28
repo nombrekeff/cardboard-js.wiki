@@ -92,8 +92,6 @@ input.keyPressed((tag, evt) => {
 Take a look at the [Event Handling](https://github.com/nombrekeff/cardboard-js/wiki/Event-Handling) guide for more in-depth documentation.
 
 
-
-
 ➡️ Next: [Attaching](./Attaching).  
 ➡️ Next: [State](./State).  
 ➡️ Next: [Reusable Components](./Reusable-Components).  

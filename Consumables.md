@@ -1,9 +1,7 @@
 
-`Consumables` are custom objects that hold a value, can be listened for changes, and can dispatch new values. They are used across Cardboard for different things. The [State](./State) properties work with `Consumables`, for example. They can also be used to conditionally manipulate tags, from updating text, to conditionally setting styles, and they can be ["intersected"](#intersecting), which means creating a new `Consumable` that updates its value based on another `Consumable`.
+`Consumables` are custom objects that hold a value, can be listened for changes, and can dispatch new values. They are used across Cardboard for different things. The [State](./State) is just a  `Consumable`, for example. They can also be used to reactively manipulate tags, ie. updating text, setting styles, hiding elements. They can be ["intersected"](#intersecting), which means creating a new `Consumable` that updates its value based on another `Consumable`.
 
-**NOTE:** In some cases using [**State**](./State) will be preferable to using raw Consumables. For reactive arrays or objects prefer using state, it's more flexible. 
-
-## Table Of Content
+## Table Of Content <!-- omit in toc -->
 
 - [Creating and Using Consumables](#creating-and-using-consumables)
   - [Creating a Consumable](#creating-a-consumable)
@@ -31,25 +29,33 @@ A `Consumable` is a versatile object that holds a value and allows you to change
 To create a `Consumable`, you can use the `createConsumable` function:
 
 ```typescript
-import { createConsumable } from 'cardboard-js/dist/consumables.js';
+import { createConsumable } from 'cardboard-js/dist/cardboard.js';
 
 // Create a Consumable with an initial value (e.g., 42).
-const myConsumable = createConsumable(42);
+const count = createConsumable(42);
 ```
 
 Or you can instantiate the class directly:
 ```typescript
-import { Consumable } from 'cardboard-js/dist/consumables.js';
+import { Consumable } from 'cardboard-js/dist/cardboard.js';
 
 // Create a Consumable with an initial value (e.g., 42).
-const myConsumable = new Consumable(42);
+const count = new Consumable(42);
+```
+
+Or using the `state` function for a shorter alternative:
+```typescript
+import { state } from 'cardboard-js/dist/cardboard.js';
+
+// Create a Consumable with an initial value (e.g., 42).
+const count = state(42);
 ```
 
 ### Accessing the Value
 You can access the current value of a `Consumable` using the `value` property. This will give you the real value for any cases where you might need it:
 
 ```typescript
-const currentValue = myConsumable.value; // Gets the current value (42 in this case).
+const currentValue = count.value; // Gets the current value (42 in this case).
 ```
 
 ### Updating the Value
@@ -57,12 +63,12 @@ const currentValue = myConsumable.value; // Gets the current value (42 in this c
 You can update the value of a `Consumable` using the `value` property. This will automatically trigger any registered listeners:
 
 ```typescript
-myConsumable.value = 55; // Sets the value to 55 and notifies listeners.
+count.value = 55; // Sets the value to 55 and notifies listeners.
 ```
 
 Or you can call the dispatch method:
 ```typescript
-myConsumable.dispatch(55); // Sets the value to 55 and notifies listeners.
+count.dispatch(55); // Sets the value to 55 and notifies listeners.
 ```
 Both approaches do the same thing.
 
@@ -71,7 +77,7 @@ Both approaches do the same thing.
 You can add listeners to a `Consumable` to perform actions when its value changes. Use the `changed(callback)` method:
 
 ```typescript
-myConsumable.changed((newValue) => {
+count.changed((newValue) => {
   console.log(`Value changed to: ${newValue}`);
 });
 ```
@@ -100,13 +106,16 @@ temperature.value = 35; // Triggers the listener, and "It's getting hot!" will b
 You can create a new `Consumable` that depends on the value of another `Consumable` using the `intersect` method. The new `Consumable` will automatically update when the original value changes:
 
 ```typescript
-import { intersect } from './consumables'; // Import the 'intersect' function.
+import { intersect, createConsumable } from 'cardboard-js/dist/cardboard.js';
 
 // Create a Consumable
 const weight = createConsumable(70);
 
 // Create an intersected Consumable based on 'weight'
 const isOverweight = intersect(weight, (value) => value > 90);
+
+// intersect the consumable directly
+const isOverweight = weight.intersect((value) => value > 90);
 
 // Adding a listener
 isOverweight.changed((overweight) => {
@@ -148,6 +157,16 @@ Take a look at [Conditionally Manipulating Tags](./Manipulating-Tags#conditional
 ## Built-in Intersectors
 
 Cardboard offers a set of functions provided to create new `Consumables` that represent common conditions or comparisons. These functions are readily available for common use cases. Here are the intersectors we have for now:
+
+Most built-in interceptors allow you to pass in a value or a Consumable.
+```typescript
+const temperature = createConsumable(32);
+const isTooHot = greaterThan(temperature, 30);
+
+// Or
+const hotTemp = createConsumable(30);
+const isTooHot = greaterThan(temperature, hotTemp);
+```
 
 ### Greater Than
 

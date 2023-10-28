@@ -1,11 +1,11 @@
 ### Getting Started
 
-Guide on how to get started with Cardboard. How to install, how to use and more resources.
+This page will guide you on how to get started with Cardboard. How to install, how to use it, and more. Take into account that meanwhile Cardboard works in many ways like other frameworks, you might need to learn some new ways of doing things. Don't worry though, they're pretty simple.
 
 
 #### Installing
 
-For now, Cardboard is not published on NPM or on any CDN sites. This is a priority for v1.0.0. For now, you can install from github:
+For now, Cardboard is not published on NPM or on any CDN sites. This is a priority for [v1.0.0](https://github.com/nombrekeff/cardboard-js/milestone/1). For now, you can install from github:
 
 ```
 npm install https://github.com/nombrekeff/cardboard-js
@@ -29,17 +29,24 @@ const { div, p } = Carboard.allTags;
 </script>
 ```
 
-I recommend destructuring [allTags](), for cleaner code:
+I recommend destructuring [allTags](./Tags), for cleaner code:
 
 ```ts
 const { div, p, span, b, script, button, style, a, hr } = allTags;
 ```
 
 #### Initializing
-To start adding stuff to the page, we first need to get a reference to some element already that's on the page. Here's how it's done:
+To start adding stuff to the page, we first need to get a reference to some element already that's on the page. 
+
+Here's how it's done, you can manually initialize:
 
 ```ts
 const root = attach(tag('(body)'));
+```
+
+Or use `init` to do this for you:
+```ts
+const root = init();
 ```
 
 By using the `tag` function and providing a **selector** (a **selector** is indicated by the parenthesis `(<selector>)`) we can create a tag that represents that element in the page. The selector can be any selector valid inside [`querySelector`](https://developer.mozilla.org/en-US/docs/Web/API/Document/querySelector).
@@ -85,20 +92,22 @@ p.attach("I'm now inside wrapper!");
 
 ```ts
 const Counter = () => {
-  let counter = state({ count: 0 });
+  const count = state(0);
 
   return button()
-    .text(`Clicked $count times`, counter)
+    .text(`Clicked $count times`, { count })
     .addStyle('color', 'red')
     .addClass('clicker')
-    .clicked((_) => counter.count++);
+    .clicked((_) => count.value++);
 };
 
 // Counter will be added to the body, as it's the attached tag.
 attached().append(Counter());
 ```
 
-The example above showcases a few of the basic aspects of Cardboard. Next, you'll find a list of resources and guides for more advanced topics
+The example above showcases a few of the basic aspects of Cardboard, you can check [this example](./Examples#clicker-example) for a more in-depth explanation. 
+
+Next, you'll find a list of resources and guides for more advanced topics.
 
 #### Next
 * [Tags](https://github.com/nombrekeff/cardboard-js/wiki/Tags)

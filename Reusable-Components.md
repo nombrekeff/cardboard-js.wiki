@@ -4,11 +4,11 @@ It's very easy to create reusable components in Cardboard. They're plain functio
 **Counter component**
 ```ts
 const Counter = () => {
-  let counterState = state({ count: 0 });
+  let count = state(0);
 
   return button(
-    text(`Clicked $count times`, counterState)
-  ).clicked((_) => counterState.count++);
+    text(`Clicked $count times`, { count })
+  ).clicked((_) => count.value++);
 };
 ```
 
@@ -17,35 +17,52 @@ They can be used as any other tag:
 div(Counter());
 ```
 
+**Todo component**
+```ts
+export default function TodoItem(
+  content: IConsumable<TodoItem>,
+  remove: (self: CTag, content: IConsumable<TodoItem>) => void
+) {
+  const isComplete = grab(content, 'complete', false);
+  const todoItem = grab(content, 'item', 'Empty TODO');
+
+  return div(
+    input()
+      .setAttrs({ type: 'checkbox' })
+      .on('change', (self, evt) => {
+        content.value.complete = self.checked;
+      }),
+    h4(todoItem)
+      .stylesIf(isComplete, { textDecoration: 'line-through' }),
+    button('-')
+      .clicked((self) => {
+        if (remove) remove(self, content);
+      }), // self.parent will be div
+  );
+}
+```
+
 ### Lifecycle events
 
 In some cases, you might want to do stuff when the element is added to the page, or when it's removed. For that, Cardboard offers the function `withLifecycle(tag, { start, removed, beforeRemove }).
 
 ```ts
 const Clock = () => {
-  const st = state({
-    seconds: '00',
-    minutes: '00',
-    hours: '00',
-  });
+  const seconds = state('00');
+  const minutes = state('00');
+  const hours = state('00');
 
   const setTime = () => {
-    const currentDate = new Date();
-    st.seconds = currentDate.getSeconds().toString().padStart(2, '0');
-    st.minutes = currentDate.getMinutes().toString().padStart(2, '0');
-    st.hours = currentDate.getHours().toString().padStart(2, '0');
+    const date = new Date();
+    seconds.value = date.getSeconds();
+    minutes.value = date.getMinutes();
+    hours.value = date.getHours();
   };
 
-  let interval: number;
-  
+  let interval: any;
+
   return withLifecycle(
-    div(
-      span().text('$hours', st),
-      ':',
-      span().text('$minutes', st),
-      ':',
-      span().text('$seconds', st),
-    ),
+    div(hours, ':', minutes, ':', seconds),
     {
       start() {
         // Add the interval when the element is added
@@ -66,7 +83,7 @@ const Clock = () => {
 };
 ``` 
 
-It's handy to do this, as you don't want the interval to keep going if the element is not on the page.
+It's handy to have this control, as you don't want the interval to keep going if the element is not on the page.
 
 #### `start`
 It fires whenever the element is added to the page. This can be handy when you want to make an action when the element is added to the page. For example, running an animation, [Tween](./Tweening), etc...

@@ -17,6 +17,7 @@ With Cardboard you can manipulate/modify elements. [Manually](https://github.com
   - [`enable`](#enable)
   - [`setDisabled`](#setdisabled)
 - [Conditional Element Manipulation Methods](#conditional-element-manipulation-methods)
+  - [`consume`](#consume)
   - [`classIf`](#classif)
   - [`classIfNot`](#classifnot)
   - [`styleIf`](#styleif)
@@ -24,8 +25,9 @@ With Cardboard you can manipulate/modify elements. [Manually](https://github.com
   - [`stylesIf`](#stylesif)
   - [`stylesIfNot`](#stylesifnot)
   - [`hideIf`](#hideif)
-  - [`showIf`](#showif)
+  - [`hideIfNot`](#hideifnot)
   - [`disableIf`](#disableif)
+  - [`disableIfNot`](#disableifnot)
 
 
 You can use these links to quickly navigate to the respective sections of your README document.
@@ -263,9 +265,9 @@ There's a list of premade conditionals, but you can create them by yourself by u
 
 ```typescript
 const myElement = tag('div');
-const conditionState = state({ isActive: true });
+const isActive = state(true);
 
-myElement.consume(conditionState.isActive, (self, active) => {
+myElement.consume(isActive, (self, active) => {
     if(active) {
         console.log('active!');
     } else {
@@ -289,9 +291,9 @@ myElement.consume(conditionState.isActive, (self, active) => {
 
 ```typescript
 const myElement = tag('div');
-const conditionState = state({ isActive: true });
+const isActive = state(true);
 
-myElement.classIf(conditionState.isActive, ['active', 'highlighted']);
+myElement.classIf(isActive, ['active', 'highlighted']);
 // The "active" and "highlighted" classes are added to the element because the condition is truthy.
 ```
 
@@ -309,9 +311,9 @@ myElement.classIf(conditionState.isActive, ['active', 'highlighted']);
 
 ```typescript
 const myElement = tag('div');
-const conditionState = state({ isActive: false });
+const isActive = state(true);
 
-myElement.classIfNot(conditionState.isActive, ['active', 'highlighted']);
+myElement.classIfNot(isActive, ['active', 'highlighted']);
 // The "active" and "highlighted" classes are added to the element because the condition is false.
 ```
 
@@ -329,9 +331,9 @@ myElement.classIfNot(conditionState.isActive, ['active', 'highlighted']);
 
 ```typescript
 const myElement = tag('div');
-const conditionState = state({ isHighlighted: true });
+const isHighlighted = state(true);
 
-myElement.styleIf(conditionState.isHighlighted, { color: 'blue', fontWeight: 'bold' });
+myElement.styleIf(isHighlighted, { color: 'blue', fontWeight: 'bold' });
 // The specified styles are added to the element because the condition is truthy.
 ```
 
@@ -349,9 +351,9 @@ myElement.styleIf(conditionState.isHighlighted, { color: 'blue', fontWeight: 'bo
 
 ```typescript
 const myElement = tag('div');
-const conditionState = state({ isHighlighted: false });
+const isHighlighted = state(true);
 
-myElement.styleIfNot(conditionState.isHighlighted, { color: 'blue', fontWeight: 'bold' });
+myElement.styleIfNot(isHighlighted, { color: 'blue', fontWeight: 'bold' });
 // The specified styles are added to the element because the condition is false.
 ```
 
@@ -369,9 +371,9 @@ myElement.styleIfNot(conditionState.isHighlighted, { color: 'blue', fontWeight: 
 
 ```typescript
 const myElement = tag('div');
-const conditionState = state({ isActive: true });
+const isActive = state(true);
 
-myElement.stylesIf(conditionState.isActive, {
+myElement.stylesIf(isActive, {
   color: 'green',
   backgroundColor: 'yellow',
 });
@@ -392,9 +394,9 @@ myElement.stylesIf(conditionState.isActive, {
 
 ```typescript
 const myElement = tag('div');
-const conditionState = state({ isHighlighted: false });
+const isHighlighted = state(true);
 
-myElement.stylesIfNot(conditionState.isHighlighted, {
+myElement.stylesIfNot(isHighlighted, {
   color: 'green',
   backgroundColor: 'yellow',
 });
@@ -411,17 +413,18 @@ myElement.stylesIfNot(conditionState.isHighlighted, {
 
 - **Example**
 ```ts
-const conditions = state({ hide: true });
+const hide = state(true);
+
 const myTag = tag('div');
-myTag.hideIf(conditions.hide);          // Hides when the condition is met
-myTag.hideIf(conditions.hide, true);    // Hides when the condition is NOT met
+myTag.hideIf(hide);          // Hides when the condition is met
+myTag.hideIf(hide, true);    // Hides when the condition is NOT met
 // There is also a method for the inverse
-myTag.hideIfNot(conditions.hide);       // Hides when the condition is NOT met
+myTag.hideIfNot(hide);       // Hides when the condition is NOT met
 ```
 
-#### `showIf`
+#### `hideIfNot`
 
-- **Description**: The `showIf()` method displays the element based on a condition. It takes a **consumable** as a condition, which determines whether to show the element each time the consumable changes. If `invert` is set to true, the condition is inversed.
+- **Description**: The `hideIfNot()` method displays the element based on a condition. It takes a **consumable** as a condition, which determines whether to show the element each time the consumable changes. If `invert` is set to true, the condition is inversed.
 - **Parameters**:
   - `consumable` ([`Consumable<boolean | number>`](./Consumables)): A consumable object that represents a condition.
 
@@ -429,12 +432,9 @@ myTag.hideIfNot(conditions.hide);       // Hides when the condition is NOT met
 
 - **Example**
 ```ts
-const conditions = state({ show: true });
+const show = state(true);
 const myTag = tag('div');
-myTag.showIf(conditions.show);       // Shows when the condition is met
-myTag.showIf(conditions.show, true); // Shows when the condition is NOT met
-// There is also a method for the inverse
-myTag.showIfNot(conditions.show);    // Shows when the condition is NOT met
+myTag.hideIfNot(show); 
 ```
 
 
@@ -448,11 +448,25 @@ myTag.showIfNot(conditions.show);    // Shows when the condition is NOT met
 
 - **Example**
 ```ts
-const conditions = state({ disable: true });
+const disabled = state(true);
 const myTag = tag('div');
-myTag.disableIf(conditions.disable);       // Disable element when the condition is met
-myTag.disableIf(conditions.disable, true); // Disable element when the condition is NOT met
+myTag.disableIf(disable);       // Disable element when the condition is true
+myTag.disableIf(disable, true); // Disable element when the condition is false
 // There is also a method for the inverse
-myTag.disableIfNot(conditions.disable);    // Disable element when the condition is NOT met
+myTag.disableIfNot(disable);    // Disable element when the condition is false
 ```
 
+#### `disableIfNot`
+
+- **Description**: The `disableIfNot()` method disables the element based on a condition. It takes a [`consumable`](./Consumables) as a condition, which determines whether to disable the element each time the consumable changes.
+- **Parameters**:
+  - `consumable` ([`Consumable<boolean | number>`](./Consumables)): A consumable object that represents a condition.
+
+- **Returns**: The [`CTag`](./Tags) instance for method chaining.
+
+- **Example**
+```ts
+const disabled = state(true);
+const myTag = tag('div');
+myTag.disableIfNot(disable);    // Disable element when the value is NOT false
+```

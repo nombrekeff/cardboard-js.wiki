@@ -13,9 +13,10 @@
   * [Events](./Event-Handling)
   * [Lifecycle](./Reusable-Components#lifecycle-events)
 * [Attaching](./Attaching)
+* [Components](./Reusable-Components)
 * [Consumables](./Consumables)
 * [State](./State)
-* [Components](./Reusable-Components)
+* [Logic](./Logic)
 
 ### [Into the deep!]()
 * [Tweening](./Tweening)
