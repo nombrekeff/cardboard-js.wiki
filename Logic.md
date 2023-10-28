@@ -1,5 +1,5 @@
 
-Cardboard offers a set of methods for adding logic to your apps. Some logic is handled in the [tag](./Tags),aAnd some logic is handled using the functions mentioned on this page, like `each`.
+Cardboard offers a set of methods for adding logic to your apps. Some logic is handled in the [tag](./Tags), and some logic is handled using the functions mentioned on this page, like `each`.
 
 ### Tag Logic
 Tag logic allows you to do things such as hiding, disabling, adding classes, styles, etc... in a reactive way. 
@@ -14,6 +14,8 @@ myElement.hideIf(isActive);
 See [Manipulating Tags](./Manipulating-Tags) for a more detailed explanation.
 
 ### Each
+> [Documentation](https://nombrekeff.github.io/cardboard-js/functions/each.each.html)
+
 When building interfaces you will often need to work with lists of data. So instead of having to manually add each item, you can use the `each` function to do the job for you. 
 
 `each` can work with a good old array, or with a [`Consumable<any[]>`](./Consumables). If you provide a `Consumable`, the list will update whenever the `Consumable` changes.
