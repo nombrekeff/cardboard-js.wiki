@@ -1,6 +1,8 @@
 
 Cardboard offers a very simple option for adding routing to your app. 
 
+> Take a look at the [router example](https://github.com/nombrekeff/cardboard-js/tree/main/examples/routes) for a real example.
+
 ### Basic Usage
 
 It's very simple to create a router:
