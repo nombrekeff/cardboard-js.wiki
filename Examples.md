@@ -80,7 +80,7 @@ First we create a [`listState`](./State#liststate) to hold our list of items. [`
 const todos = listState<string>([]);
 ```
 
-### 2. The Todo Component
+### 2. The Todo Component
 The next thing we do is to create a Todo component. It receives a todo item (a string in this example) and returns a `li`, that when clicked, it removed the item from the list of todos.
 ```ts
 const Todo = (todo) => li(todo)
