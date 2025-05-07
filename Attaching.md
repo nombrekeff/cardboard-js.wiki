@@ -1,3 +1,7 @@
+----
+> NOTICE: I'm thinking of removing attaching, take a look at this issue for more information on why and how it will be done: 
+> https://github.com/nombrekeff/cardboard-js/issues/37
+----
 
 When you first create cardboard tags nothing will appear on the page. If you want to add items to some element, you must first initialize Carboard by calling the [`init()`](https://nombrekeff.github.io/cardboard-js/functions/tag.init.html) function, or select an element yourself.
 
