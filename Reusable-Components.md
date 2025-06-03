@@ -20,8 +20,8 @@ div(Counter());
 **Todo component**
 ```ts
 export default function TodoItem(
-  content: IConsumable<TodoItem>,
-  remove: (self: CTag, content: IConsumable<TodoItem>) => void
+  content: State<TodoItem>,
+  remove: (self: CTag, content: State<TodoItem>) => void
 ) {
   const isComplete = grab(content, 'complete', false);
   const todoItem = grab(content, 'item', 'Empty TODO');

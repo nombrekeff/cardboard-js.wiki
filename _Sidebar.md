@@ -14,7 +14,7 @@
   * [Lifecycle](./Reusable-Components#lifecycle-events)
 * [Attaching](./Attaching)
 * [Components](./Reusable-Components)
-* [Consumables](./Consumables)
+* [Observables](./Observables)
 * [State](./State)
 * [Logic](./Logic)
 

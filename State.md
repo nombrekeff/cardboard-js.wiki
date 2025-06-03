@@ -22,27 +22,27 @@ The `state` offers a way to create reactive values that can be used with tags to
 
 
 ## `state`
-When you create a `state` , it creates a [Consumable](./Consumable). Consumables can then used across Cardboard for different things, take a look at the [Consumables](./Consumables) guide to get a better understanding on how they work.
+When you create a `state` , it creates a [Observable](./Observable). Observables can then used across Cardboard for different things, take a look at the [Observables](./Observables) guide to get a better understanding on how they work.
 
 ### `utilities`
 There are a couple of utilities that can help with manipulating list states. 
 
 #### `stateAdd`
-Add item to array `Consumable`. 
+Add item to array `Observable`. 
 ```ts
 const myList = state([]);
 stateAdd(myList, 4); // Adds 4 to myList
 ```
 
 #### `stateAddAt`
-Add item at index in array `Consumable`. 
+Add item at index in array `Observable`. 
 ```ts
 const myList = state([]);
 stateAddAr(myList, 4, 2); // Adds 4 to myList at index 2
 ```
 
 #### `stateRemove`
-Remove item from array `Consumable`. 
+Remove item from array `Observable`. 
 ```ts
 const myList = state([1]);
 stateRemove(myList, 1); // Removes item 1 from myList
@@ -50,7 +50,7 @@ stateRemove(myList, 1); // Removes item 1 from myList
 
 
 #### `stateRemoveWhere`
-Remove item from array `Consumable`. 
+Remove item from array `Observable`. 
 ```ts
 const myList = state([1]);
 stateRemove(myList, (item) => item == 1); // Removes item 1 from myList
@@ -105,8 +105,8 @@ const hasItems = notEmpty(st);
 
 div('There are no items').hideIf(hasItems); // Will be hidden when the list contains items
 ```
-> `notEmpty` is an intersector, this means it's a new consumable that updates it's value when the state `st` changes. It will tell you if the list is empty or not.  
-> Take a look at [Intersecting](./Consumables#built-in-intersectors) for a more detailed explanation.
+> `notEmpty` is a built-in compute helper, this means it returns a new [Observable](./Observables.md) that updates it's value when the state `st` changes. It will tell you if the list is empty or not.  
+> Take a look at ["Computing"](./Observables#computing-observables) for a more detailed explanation.
 
 You can also use [`each`](./Logic#dynamic-list) to render lists dinamically.
 ```ts
@@ -157,9 +157,9 @@ div('Count is: ', st.count);
 
 
 ## `listState`
-For handling lists you can create a `listState`, which gives some extra utilities, like adding/removing items, getting the count (as a consumable), etc... It also makes items into [Consumables](./Consumables), this way you can interact with items in more complex ways.
+For handling lists you can create a `listState`, which gives some extra utilities, like adding/removing items, getting the count (as a consumable), etc... It also makes items into [Observables](./Observables), this way you can interact with items in more complex ways.
 
-List state returns a custom object instead of a Consumable. It contains a `list` with the data, the **length** (_as a [Consumable](./Consumables)_), and methods to modify the data. You can then use the `list` as explained [here](#using-with-arrays), and you can also **add** and **remove** items from the list.
+List state returns a custom object instead of a Observable. It contains a `list` with the data, the **length** (_as a [Observable](./Observables)_), and methods to modify the data. You can then use the `list` as explained [here](#using-with-arrays), and you can also **add** and **remove** items from the list.
 
 ### Example
 ```ts
@@ -189,6 +189,6 @@ Once you have created a reactive list using `listState`, you can use the followi
   - `item` (T): The item to remove from the list.
 4. **`removeWhere(cb: (item: T) => boolean)`**: Removes items from the list based on a provided condition.
   - `cb` (Function): A callback function that returns `true` for items to be removed and `false` for items to be retained.
-5. **`list` (Property):** The underlying [Consumable](./Consumables). You can use this property to access the list directly.
+5. **`list` (Property):** The underlying [Observable](./Observables). You can use this property to access the list directly.
 6. **`listValue` (Property):** A property that returns the current values of the reactive list as a regular array.
-7. **`length` (Property):** A [Consumable](./Consumables) representing the current length of the list.
+7. **`length` (Property):** A [Observable](./Observables) representing the current length of the list.

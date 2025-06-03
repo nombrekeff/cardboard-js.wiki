@@ -18,7 +18,7 @@ See [Manipulating Tags](./Manipulating-Tags) for a more detailed explanation.
 
 When building interfaces you will often need to work with lists of data. So instead of having to manually add each item, you can use the `each` function to do the job for you. 
 
-`each` can work with a good old array, or with a [`Consumable<any[]>`](./Consumables). If you provide a `Consumable`, the list will update whenever the `Consumable` changes.
+`each` can work with a good old array, or with an [`Observable`](./Observables). If you provide an `Observable`, the list will update whenever it changes.
 
 ### Static list
 Let's look at the very simplest example, a static list, that will not change:
@@ -35,7 +35,7 @@ div(
 This code will add a **button** for each color to the `div`. **Note** that if you change the **colors** array, the rendered content will stay the same. To update the content, you can by creating a [dynamic list](#dinamic-list).
 
 ### Dynamic list
-If you want the content to update when the content changes, you must provide an array [Consumable](./Consumables) (_created with `state` in the example below_). By doing this, whenever the colors state changes, the content will be updated accordingly.
+If you want the content to update when the content changes, you must provide an array [Observable](./Observables) (_created with `state` in the example below_). By doing this, whenever the colors state changes, the content will be updated accordingly.
 
 > You can also use [listState](./State#liststate) for better ergonomics.
 
@@ -55,7 +55,7 @@ div(
 ```
 
 There are a couple of differences with the static example:
-* On one hand we create a `state` (aka [Consumable](./Consumables)) instead of a regular array. 
+* On one hand we create a `state` (aka [Observable](./Observables)) instead of a regular array. 
 * We create another `state` for the selected color.
 * This allows us to use [`logic`](./Logic) like [`stylesIf`](./Manipulating-Tags#stylesif) in this case. We specify that, when the **color** is equal to the **selectedColor**, the text must be bold. This will happen each time the selected color is changed.
 

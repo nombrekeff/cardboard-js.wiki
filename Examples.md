@@ -29,8 +29,8 @@ tag('(body)').append(Counter());
 3. We return a `button` [tag](./Tags) - this will create a button element in the page.
 4. We set some initial styles by using [`.addStyle`](./Manipulating-Tags)
 5. We conditionally set some styles by using [`.stylesIf`](./Manipulating-Tags#conditional-element-manipulation-methods) and passing in the count, and some styles.
-  5.1. `stylesIf` can receive any [Consumable](./Consumable#Intersecting). When the consumable changes, the styles will update accordingly.
-  5.2. If you want to do more concrete checks, like if the count is 2, take a look at how to [Intersect](./Consumable#Intersecting) consumers.
+  5.1. `stylesIf` can receive any state/[Observable](./Observable). When the observable changes, the styles will update accordingly.
+  5.2. If you want to do more concrete checks, like if the count is 2, take a look at how to [Compute](./Observables#computing-observables) consumers.
 6. Listen to `click` event on the button by calling the [`.clicked`](./Event-Handling) function.
   6.1. When the button is clicked, increase the state count directly, like you do any variable.
 7. Finally, we append a `Counter` instance to the **body** element.
@@ -73,6 +73,7 @@ init().append(
 ```
 
 Let me explain what going on.
+
 ### 1. Creating state
 First we create a [`listState`](./State#liststate) to hold our list of items. [`listState`](./State#liststate) is a utility to simplify the handling of lists. It returns an object with a set of values and methods to manipulate the items, like adding, removing, etc...
 
@@ -100,7 +101,7 @@ const list = ul(
 ```
 * `hideIf` will hide the `p` if the todo list has any items. And will show it if there are. 
   * It does not hide and show it, it removes/adds it to the DOM.
-* [`each`](./Logic) will create a new `Todo` for each todo in our list. We pass in the `todos.list` which is a [Consumable](./Consumables).
+* [`each`](./Logic) will create a new `Todo` for each todo in our list. We pass in the `todos.list` which is a [Observable](./Observables).
 
 ### 4. Adding items
 

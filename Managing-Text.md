@@ -22,7 +22,7 @@ by passing in an object state:
 const st = state({ count: 0 });
 const el = div(text('count: $count', st));
 ```
-or an object of Consumables:
+or a state, [aka. observable](./Observables.md) object:
 ```ts
 const count = state(0);
 const el = div(text('count: $count', { count }));
@@ -38,9 +38,9 @@ const el = div().text('count: $count', st);
 
 ### Adding state as child
 
-You can also add the state value (or any [Consumable](./Consumables)) directly.
+You can also add the state value (or any [Observable](./Observables)) directly.
 
 ```ts
-const st = state({ count: 0 });
-const el = div('count: ', st.count);
+const st = state('count: 0');
+const el = div(st);
 ```
