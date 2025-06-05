@@ -77,10 +77,10 @@ const Box = () => {
       display: 'inline-block',
     }),
     {
-      start(tag) {
+      mounted(tag) {
         tweenTag(tag, bounceIn);
       },
-      beforeRemove(tag) {
+      beforeUnmounted(tag) {
         return new Promise((resolve) =>
           tweenTag(tag, bounceOut, () => resolve(true)),
         );

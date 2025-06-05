@@ -12,7 +12,7 @@
   * [Conditionals](./Manipulating-Tags#conditional-element-manipulation-methods)
   * [Events](./Event-Handling)
   * [Lifecycle](./Reusable-Components#lifecycle-events)
-* [Attaching](./Attaching)
+* [Mount Points](./Mount-Points)
 * [Components](./Reusable-Components)
 * [Observables](./Observables)
 * [State](./State)

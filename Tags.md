@@ -37,13 +37,14 @@ div().prepend(
   p('Hello!')
 );
 ```
-* Attaching to attached tags. By calling `.attach`, the element will be added as a child of `div`.  
-Read more about [Attaching](./Attaching).
+* Adding to [mount point](./Mount-Points.md). By calling `.mount`, the element will be added as a child of `div`.  
+Read more about [Mount Points](./Mount-Points.md).
 ```ts
-attach(div());
+mountPoint(div());
 
-p.attach('Hello!');
-p.attach('Hello!');
+p.mount('Hello!');
+
+getMountPoint().append(p('Hello!'));
 ```
 
 ### [Manipulating Tags](https://github.com/nombrekeff/cardboard-js/wiki/Manipulating-Tags)
@@ -92,6 +93,6 @@ input.keyPressed((tag, evt) => {
 Take a look at the [Event Handling](https://github.com/nombrekeff/cardboard-js/wiki/Event-Handling) guide for more in-depth documentation.
 
 
-➡️ Next: [Attaching](./Attaching).  
+➡️ Next: [Mount Points](./Mount-Points.md).  
 ➡️ Next: [State](./State).  
 ➡️ Next: [Reusable Components](./Reusable-Components).  

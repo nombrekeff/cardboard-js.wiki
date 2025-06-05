@@ -1,121 +1,251 @@
-### Getting Started
+Welcome to Cardboard.js! This guide will walk you through the basics of setting up your environment, creating your first elements, and understanding core concepts. Cardboard.js allows you to build web applications using only JavaScript or TypeScript, saying goodbye to writing HTML and CSS files directly.
 
-This page will guide you on how to get started with Cardboard. How to install, how to use it, and more. Take into account that meanwhile Cardboard works in many ways like other frameworks, you might need to learn some new ways of doing things. Don't worry though, they're pretty simple.
+## Table of contents <!-- omit from toc -->
+- [1. Installation](#1-installation)
+- [2. Importing Cardboard.js](#2-importing-cardboardjs)
+  - [As an ES Module](#as-an-es-module)
+  - [As a Script Tag in HTML](#as-a-script-tag-in-html)
+- [3. Initializing Your Application](#3-initializing-your-application)
+- [4. Creating and Manipulating Elements](#4-creating-and-manipulating-elements)
+  - [Creating Elements](#creating-elements)
+  - [Adding Classes and Styles](#adding-classes-and-styles)
+  - [Setting Attributes](#setting-attributes)
+- [5. Using Mount Points](#5-using-mount-points)
+  - [Setting a Mount Point](#setting-a-mount-point)
+  - [Nesting and Switching Mount Points](#nesting-and-switching-mount-points)
+- [6. Building a Simple Component with State](#6-building-a-simple-component-with-state)
+- [7. Next Steps](#7-next-steps)
 
 
-#### Installing
+## 1. Installation
 
-For now, Cardboard is not published on NPM or on any CDN sites. This is a priority for [v1.0.0](https://github.com/nombrekeff/cardboard-js/milestone/1). For now, you can install from github:
+Currently, Cardboard.js is not on NPM or CDNs. This is a priority, will work on it soon.  
+For now, you can install it directly from GitHub:
 
-```
+```sh
 npm install https://github.com/nombrekeff/cardboard-js
 ```
 
-#### Importing
-Then you can import the package, like any other. 
+## 2. Importing Cardboard.js
+
+How you import Cardboard.js depends on your project setup.
+
+### As an ES Module
+If you're working in a project with a build system or native ES module support:
 
 ```ts
-import { tag, init, allTags } from 'cardboard-js';
-// OR
-import { tag, init, allTags } from './node_modules/cardboard-js/dist/cardboard.js';
+// Typically from node_modules if it were published
+import { tag, init, allTags, p, div /*, etc. */ } from 'cardboard-js';
+
+// Or, if you have a direct path after npm install from GitHub
+import { tag, init, allTags, p, div } from './node_modules/cardboard-js/dist/cardboard.js';
 ```
 
-#### Single file script
-If you just want to add it to your site and start using Cardboard, you can import the bundle file:
+### As a Script Tag in HTML
+For quick experiments or simpler setups, you can include the bundled file. Make sure the path to `cardboard.bundle.js` is correct for your project structure after installation.
+
 ```html
 <script src="node_modules/cardboard-js/dist/bundle/cardboard.bundle.js"></script>
 <script>
-const { div, p } = Carboard.allTags;
+  // Cardboard will be available as a global object
+  const { div, p, button } = Cardboard.allTags;
+  // Now you can use div(), p(), button(), etc.
 </script>
 ```
 
-I recommend destructuring [allTags](./Tags), for cleaner code:
+## 3. Initializing Your Application
+
+Before you can add any elements to the page, Cardboard.js needs to be initialized. The `init()` function does this for you.
 
 ```ts
-const { div, p, span, b, script, button, style, a, hr } = allTags;
-```
+import { init, p, allTags } from './node_modules/cardboard-js/dist/cardboard.js'; // Adjust path as needed
+const { div } = allTags;
 
-#### Initializing
-To start adding stuff to the page, we first need to get a reference to some element already that's on the page. 
-
-Here's how it's done, you can manually initialize:
-
-```ts
-const root = attach(tag('(body)'));
-```
-
-Or use `init` to do this for you:
-```ts
+// Initializes Cardboard and mounts to document.body by default
 const root = init();
+
+// Now you can append elements to the root
+root.append(
+  p('Hello, Cardboard.js!'),
+  div('This is a div element.')
+);
 ```
 
-By using the `tag` function and providing a **selector** (a **selector** is indicated by the parenthesis `(<selector>)`) we can create a tag that represents that element in the page. The selector can be any selector valid inside [`querySelector`](https://developer.mozilla.org/en-US/docs/Web/API/Document/querySelector).
+- `init()` sets up Cardboard and by default, creates a root tag that references the `<body>` of your HTML document.
+- You can specify a different root element: `init({ root: '#my-app-container' })`.
 
-#### [Manipulation](https://github.com/nombrekeff/cardboard-js/wiki/Manipulating-Tags)
-There are several methods for modifying the attributes, styles, and classes of the associated HTML element. These methods are designed to make it easy to manipulate the appearance and behaviour of the element.
+> **Important:**
+> Using `init()` is crucial for Cardboard.js to function correctly.
 
+> **Tip for Cleaner Code:**
+> Destructure `allTags` to easily access tag creation functions:
+> ```ts
+> const { div, p, span, button, input, style, a, hr } = allTags;
+> ```
+
+## 4. Creating and Manipulating Elements
+
+Cardboard.js provides functions for all standard HTML tags. Once an element (or "tag") is created, you can easily manipulate its properties.
+
+### Creating Elements
+Simply call the function corresponding to the HTML tag you want:
 ```ts
-div().addClass('class1', 'class2');
-div().addStyle('color', 'red');
+const myParagraph = p('This is a paragraph.');
+const myButton = button('Click Me');
 ```
 
-Go to the [Tag Manipulation Guide](https://github.com/nombrekeff/cardboard-js/wiki/Manipulating-Tags) page for a more in-depth explanation and docs.
-
-
-#### [Attaching](./Attaching)
-
-We also call `attach` with the tag. This attached an element, which means that we can then add tags to it without needing a reference to the tag. There's a page about [Attaching](./Attaching) with a better explanation. 
-
-But here's the basic overview. Take the last snippet, because we've attached the body, we can now do this:
-
+### Adding Classes and Styles
 ```ts
-p.attach("I'm a child of body");
-attached().add(p("Child of body too"));
-```
-> The `p` tags will be automatically added as childs of `body` without having a reference to it.
+import { init, div, allTags } from './node_modules/cardboard-js/dist/cardboard.js'; // Adjust path
+const { p } = allTags;
 
-You can also attach more than once, and then go back to the previous attached tags:
-```ts
-const wrapper = div.attach();
+const root = init(); // Ensure Cardboard is initialized
 
-attach(wrapper);
-const childDiv = div.attach("I'm inside wrapper");
+const styledDiv = div()
+  .addClass('main-content', 'highlighted')
+  .addStyle('color', 'blue')
+  .addStyle('fontSize', '16px');
 
-attach(childDiv);
-p.attach("I'm inside child div!");
-detach(); // Goes back to previously attached tag
+const styledParagraph = p('Styled text.')
+  .addStyle({
+    fontWeight: 'bold',
+    padding: '10px',
+    border: '1px solid green'
+  });
 
-p.attach("I'm now inside wrapper!");
+// Append them to the root (or another mounted tag)
+root.append(styledDiv, styledParagraph);
 ```
 
-#### Example
+### Setting Attributes
+```ts
+import { init, input, allTags } from './node_modules/cardboard-js/dist/cardboard.js'; // Adjust path
+const { img } = allTags;
+
+const root = init(); // Ensure Cardboard is initialized
+
+const myInput = input()
+  .addAttr('type', 'text')
+  .addAttr('placeholder', 'Enter your name');
+
+const myImage = img()
+  .addAttr('src', '/path/to/image.jpg') // Replace with an actual image path
+  .addAttr('alt', 'A descriptive alt text');
+
+root.append(myInput, myImage);
+```
+For a full guide, see [Tag Manipulation](https://github.com/nombrekeff/cardboard-js/wiki/Manipulating-Tags).
+
+## 5. Using Mount Points
+
+Mount Points offer a flexible way to control where new elements are added to the DOM, without needing to pass parent elements around explicitly.
+
+----
+> **NOTICE:** Mount Points are a powerful feature, but their API might evolve. For the latest discussions, see [issue #37](https://github.com/nombrekeff/cardboard-js/issues/37).
+----
+
+### Setting a Mount Point
+The `mountPoint()` function sets the "current parent." Any tags subsequently mounted using their `.mount()` method will become children of this parent.
+
+**1. Using an existing element (e.g., body or a div selected by ID):**
+```ts
+import { init, mountPoint, tag, allTags } from './node_modules/cardboard-js/dist/cardboard.js'; // Adjust path
+const { p } = allTags;
+
+init(); // Initializes Cardboard
+
+// Set the document body as the mount point
+mountPoint(tag('body')); // You can also use selectors like tag('#my-existing-div')
+
+p("I'm a child of the body.").mount();
+```
+
+**2. Using a newly created Cardboard tag as a mount point:**
+```ts
+import { init, mountPoint, getMountPoint, allTags } from './node_modules/cardboard-js/dist/cardboard.js'; // Adjust path
+const { p, div } = allTags;
+
+init();
+
+const container = div().setId('my-container');
+container.mount(); // Add container to the current mount point (e.g., body)
+mountPoint(container); // Now, 'container' is the new current parent
+
+p("I'm a child of the 'my-container' div.").mount();
+
+// You can also use getMountPoint() to interact with the current mount point
+getMountPoint().append(p("I'm also a child of 'my-container'."));
+```
+> - The `.mount()` method on a tag instance adds it to the *current* mount point.
+> - `mountPoint(someTag)` sets `someTag` to *be* the current mount point.
+
+### Nesting and Switching Mount Points
+You can change the mount point as needed, and use `restoreMountPoint()` to go back to the previous one. This is useful for building nested structures.
 
 ```ts
+import { init, mountPoint, restoreMountPoint, allTags } from './node_modules/cardboard-js/dist/cardboard.js'; // Adjust path
+const { div, p } = allTags;
+
+const rootTag = init(); // Initial mount point is 'rootTag' (e.g. body)
+
+const wrapper = div("I'm the main wrapper");
+wrapper.mount(); // Mount wrapper to rootTag
+mountPoint(wrapper); // Set wrapper as the current mount point
+
+const childDiv = div("I'm inside the wrapper");
+childDiv.mount(); // Mount childDiv to wrapper
+mountPoint(childDiv); // Set childDiv as the current mount point
+
+p("I'm inside the child div!").mount(); // Mount p to childDiv
+
+restoreMountPoint(); // Current mount point is now 'wrapper' again
+p("I'm back inside the wrapper!").mount(); // Mount p to wrapper
+
+restoreMountPoint(); // Current mount point is now 'rootTag' again
+p("I'm at the root level now!").mount(); // Mount p to rootTag
+```
+Learn more in the [Mount Points Guide](./Mount-Points).
+
+## 6. Building a Simple Component with State
+
+Cardboard.js includes a simple state management system. Here's how to build a basic counter component:
+
+```ts
+import { init, state, button, allTags } from './node_modules/cardboard-js/dist/cardboard.js'; // Adjust path
+// const { button } = allTags; // Or import directly if you prefer
+
+const root = init();
+
+// Define a reactive state variable
+const count = state(0);
+
+// Create a component (a function that returns a tag)
 const Counter = () => {
-  const count = state(0);
-
   return button()
-    .text(`Clicked $count times`, { count })
-    .addStyle('color', 'red')
-    .addClass('clicker')
-    .clicked((_) => count.value++);
+    .text(`Clicked $count times`, { count }) // Text updates when count changes
+    .addStyle('color', 'purple')
+    .addClass('clicker-button')
+    .clicked(() => count.value++); // Update state on click
 };
 
-// Counter will be added to the body, as it's the attached tag.
-attached().append(Counter());
+// Add the component to the page
+root.append(Counter());
 ```
+This example demonstrates:
+- Creating a `state` variable.
+- A function `Counter` that returns a UI element (`button`).
+- Reactive text (using a template string and providing the state object) that updates when `count.value` changes.
+- An event handler (`.clicked()`) that modifies the state.
 
-The example above showcases a few of the basic aspects of Cardboard, you can check [this example](./Examples#clicker-example) for a more in-depth explanation. 
+Explore more about [State](./State) and [Reusable Components](./Reusable-Components).
 
-Next, you'll find a list of resources and guides for more advanced topics.
+## 7. Next Steps
 
-#### Next
-* [Tags](https://github.com/nombrekeff/cardboard-js/wiki/Tags)
-* [Attaching](https://github.com/nombrekeff/cardboard-js/wiki/Attaching)
-* [State](./State)
-* [Reusable Components](./Reusable-Components)
-
-
-* **Check the [Examples](./Examples) section to view more examples**
-* **Check the [Documentation](https://nombrekeff.github.io/cardboard-js/)**
-
+You've now seen the basics of Cardboard.js! To dive deeper, check out these resources:
+*   [Tags](./Tags): Comprehensive list of all available HTML tag functions.
+*   [Manipulating Tags](./Manipulating-Tags): Detailed guide on modifying tag properties.
+*   [Mount Points](./Mount-Points): In-depth explanation of the mount point system.
+*   [State](./State): Learn more about reactive state management.
+*   [Reusable Components](./Reusable-Components): How to build modular UI pieces.
+*   **[Examples](./Examples):** See Cardboard.js in action with various examples.
+*   **[Full API Documentation](https://nombrekeff.github.io/cardboard-js/)**
