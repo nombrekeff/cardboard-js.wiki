@@ -34,6 +34,7 @@ count.changed((newValue, oldValue) => {
 
 ## Table of Contents <!-- omit in toc -->
 
+- [Quick Reference](#quick-reference)
 - [What is an Observable?](#what-is-an-observable)
 - [Creating Observables](#creating-observables)
 - [Accessing and Updating Values](#accessing-and-updating-values)
@@ -42,6 +43,8 @@ count.changed((newValue, oldValue) => {
 - [Computing Observables](#computing-observables)
 - [Reactivity with Tags](#reactivity-with-tags)
 - [Built-in Computed Helpers](#built-in-computed-helpers)
+  - [Greater Than](#greater-than)
+  - [Greater Than or Equal To](#greater-than-or-equal-to)
 
 ---
 
@@ -227,6 +230,8 @@ import { greaterThan } from 'cardboard-js/dist/cardboard.js';
 
 const temperature = state(32);
 const isTooHot = greaterThan(temperature, 30);
+// Or
+const isTooHot = temperature.greaterThan(30);
 
 isTooHot.changed((hot) => {
   if (hot) {
@@ -244,6 +249,8 @@ import { greaterThanOr } from 'cardboard-js/dist/cardboard.js';
 
 const examScore = state(78);
 const isPassing = greaterThanOr(examScore, 70);
+// Or
+const isPassing = examScore.greaterThanOr(70);
 
 isPassing.changed((pass) => {
   if (pass) {
@@ -254,73 +261,7 @@ isPassing.changed((pass) => {
 });
 ```
 
-### Less Than
-
-```typescript
-import { lessThan } from 'cardboard-js/dist/cardboard.js';
-
-const userAge = state(16);
-const isMinor = lessThan(userAge, 18);
-
-isMinor.changed((minor) => {
-  if (minor) {
-    console.log("Sorry, this content is for adults only.");
-  } else {
-    console.log("You are an adult and can access this content.");
-  }
-});
-```
-
-### Less Than or Equal To
-
-```typescript
-import { lessThanOr } from 'cardboard-js/dist/cardboard.js';
-
-const productPrice = state(25);
-const isAffordable = lessThanOr(productPrice, 30);
-
-isAffordable.changed((affordable) => {
-  if (affordable) {
-    console.log("This product fits within your budget.");
-  } else {
-    console.log("You might want to consider a more affordable option.");
-  }
-});
-```
-
-### Equal To
-
-```typescript
-import { equalTo } from 'cardboard-js/dist/cardboard.js';
-
-const userStatus = state("Active");
-const isActive = equalTo(userStatus, "Active");
-
-isActive.changed((active) => {
-  if (active) {
-    console.log("Your account is active.");
-  } else {
-    console.log("Your account is not active.");
-  }
-});
-```
-
-### Not Equal To
-
-```typescript
-import { notEqualTo } from 'cardboard-js/dist/cardboard.js';
-
-const selectedOption = state("Select an option");
-const isCustomChoice = notEqualTo(selectedOption, "Select an option");
-
-isCustomChoice.changed((custom) => {
-  if (custom) {
-    console.log("You've made a custom selection.");
-  } else {
-    console.log("You haven't selected a custom option yet.");
-  }
-});
-```
+#### Take a look at the [complete list of helpers](https://nombrekeff.github.io/cardboard-js/modules/observables.html)
 
 By using these built-in helpers, you can easily create `Observables` that represent common conditions and comparisons in real-world scenarios, 
 making it simple to react to changes in values and provide feedback or perform actions accordingly.
