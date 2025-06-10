@@ -145,7 +145,7 @@ Mount Points offer a flexible way to control where new elements are added to the
 ----
 
 ### Setting a Mount Point
-The `mountPoint()` function sets the "current parent." Any tags subsequently mounted using their `.mount()` method will become children of this parent.
+The `mountPoint()` function sets the "current parent." Any tags subsequently mounted using the `<tag>.mount()` method will become children of this parent.
 
 **1. Using an existing element (e.g., body or a div selected by ID):**
 ```ts
@@ -157,7 +157,7 @@ init(); // Initializes Cardboard
 // Set the document body as the mount point
 mountPoint(tag('body')); // You can also use selectors like tag('#my-existing-div')
 
-p("I'm a child of the body.").mount();
+p.mount("I'm a child of the body.");
 ```
 
 **2. Using a newly created Cardboard tag as a mount point:**
@@ -171,12 +171,12 @@ const container = div().setId('my-container');
 container.mount(); // Add container to the current mount point (e.g., body)
 mountPoint(container); // Now, 'container' is the new current parent
 
-p("I'm a child of the 'my-container' div.").mount();
+p.mount("I'm a child of the 'my-container' div.");
 
 // You can also use getMountPoint() to interact with the current mount point
 getMountPoint().append(p("I'm also a child of 'my-container'."));
 ```
-> - The `.mount()` method on a tag instance adds it to the *current* mount point.
+> - The `<tag>.mount()` method on a tag builder adds it to the *current* mount point.
 > - `mountPoint(someTag)` sets `someTag` to *be* the current mount point.
 
 ### Nesting and Switching Mount Points
@@ -196,13 +196,13 @@ const childDiv = div("I'm inside the wrapper");
 childDiv.mount(); // Mount childDiv to wrapper
 mountPoint(childDiv); // Set childDiv as the current mount point
 
-p("I'm inside the child div!").mount(); // Mount p to childDiv
+p.mount("I'm inside the child div!"); // Mount p to childDiv
 
 restoreMountPoint(); // Current mount point is now 'wrapper' again
-p("I'm back inside the wrapper!").mount(); // Mount p to wrapper
+p.mount("I'm back inside the wrapper!"); // Mount p to wrapper
 
 restoreMountPoint(); // Current mount point is now 'rootTag' again
-p("I'm at the root level now!").mount(); // Mount p to rootTag
+p.mount("I'm at the root level now!"); // Mount p to rootTag
 ```
 Learn more in the [Mount Points Guide](./Mount-Points).
 
