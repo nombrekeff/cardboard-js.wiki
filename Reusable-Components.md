@@ -42,6 +42,40 @@ export default function TodoItem(
 }
 ```
 
+### Styling components
+To style a component you can either use inline styles with `CTag.addStyle` and `.setStyle`, 
+or adding a class to the component and defining a style for it. 
+
+> But **Note** that using inline style will duplicate the style for each instance of the component.
+
+```ts
+// Your component's file
+tag('(head)').append(style({
+  '.styled_thing': {
+    backgroundColor: 'lightblue',
+    padding: '10px',
+    borderRadius: '5px',
+    color: 'darkslategray',
+    textAlign: 'center',
+    margin: '10px 0',
+  }
+}));
+
+const StyledThing = () => {
+  return div(
+    p('This is a styled component'),
+  ).addClass('styled_thing');
+}
+
+
+// In main file
+init().append(
+  StyledThing(),
+  StyledThing(),
+);
+```
+
+
 ### Lifecycle events
 
 In some cases, you might want to do stuff when the element is added to the page, or when it's removed. 
@@ -98,7 +132,7 @@ This can be very useful when you want to perform an action before the element is
 It fires whenever the element is removed from the page. A good place to remove side effects that might stay running even if the element is removed. Like in the example above, where we need to stop the interval when the element is removed. Otherwise, it stays running infinitely.
 
 
-#### Request/recommend more events
+#### Request more events
 If you miss any event, please let me know by dropping an issue [here](https://github.com/nombrekeff/cardboard-js/issues/new) with your suggestion.
 
 
