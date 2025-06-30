@@ -116,6 +116,8 @@ const styledParagraph = p('Styled text.')
 // Append them to the root (or another mounted tag)
 root.append(styledDiv, styledParagraph);
 ```
+> ❕**Note:** While you can use inline styles (`tag.addStyle, tag.setStyle`, etc...), like in HTML, use them sparely as it might lead to performance issues. 
+> If the styles are going to be used multiple times, consider [adding a style block](./Styling.md) to the head.
 
 ### Setting Attributes
 ```ts
