@@ -1,4 +1,3 @@
-
 It's very easy to create reusable components in Cardboard. They're plain functions, that return a [Tag](./Tags). We capitalize them to keep with common practices in other frameworks.
 
 **Counter component**
@@ -135,4 +134,63 @@ It fires whenever the element is removed from the page. A good place to remove s
 #### Request more events
 If you miss any event, please let me know by dropping an issue [here](https://github.com/nombrekeff/cardboard-js/issues/new) with your suggestion.
 
+---
 
+## Component extension
+
+Cardboard provides a `Component` helper to simplify the creation of reusable, stateful UI components. This function allows you to encapsulate state and logic, and returns a tag that updates automatically when its state changes.
+
+**Usage example:**
+
+```ts
+import { Component } from '../../dist/ext/components.js';
+
+const Counter = Component(({ state }) => {
+  return button(
+    text(`Clicked $count times`, { count: state })
+  ).clicked(() => state.value++);
+});
+```
+
+You can use this component just like any other tag:
+
+```ts
+div(Counter());
+```
+
+### Styling Component-based components
+
+You can style components created with `Component` in several ways:
+
+#### **Inline styles:**  
+Use `.addStyle('property', value)` or `.setStyle({ ... })` on the returned tag.
+
+#### **CSS classes:**  
+Use `.addClass('your-class')` and define the class in a stylesheet.
+
+#### **`.styled` helper:**  
+The `Component` function provides a `.styled` property for convenient styling.  
+Example:
+```ts
+const BlueCounter = Counter.styled({
+  color: 'blue',
+  fontWeight: 'bold',
+  padding: '8px',
+});
+```
+This returns a new component with the given styles applied to the root tag, the root element will get a class applied to it to identify those styles.
+
+If you want your component to always be styled you can run styled within the component definition:
+```ts
+const Counter = Component(({ state }) => {
+  return button(
+    text(`Clicked $count times`, { count: state })
+  ).clicked(() => state.value++);
+}).styled(styles.CounterStyles);
+```
+
+
+> Note: Inline styles are duplicated for each instance, while classes and `.styled` styles are more efficient for many components.
+
+See more examples in the [examples/components](../examples/components) folder.  
+The implementation can be found in [`src/ext/components.js`](../src/ext/components.js).
