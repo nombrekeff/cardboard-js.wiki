@@ -17,6 +17,7 @@
 * [Observables](./Observables)
 * [State](./State)
 * [Logic](./Logic)
+* [Styling](./Styling)
 
 ### [Into the deep!]()
 * [Tweening](./Tweening)
