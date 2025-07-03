@@ -5,25 +5,25 @@ Cardboard.js offers a flexible, powerful approach to styling your UI—without w
 This guide covers all the main concepts, best practices, and common pitfalls for styling in Cardboard.js.
 
 ### Table of contents <!-- omit in toc -->
-- [1. Inline Styles with `.addStyle` and `.setStyle`](#1-inline-styles-with-addstyle-and-setstyle)
-- [2. Styling with Classes and `<style>` Tags](#2-styling-with-classes-and-style-tags)
-- [3. Dynamic Styles Based on State](#3-dynamic-styles-based-on-state)
-- [4. Removing and Replacing Styles](#4-removing-and-replacing-styles)
-- [5. Best Practices](#5-best-practices)
+- [Inline Styles with `.addStyle` and `.setStyle`](#inline-styles-with-addstyle-and-setstyle)
+- [Styling with Classes and global `<style>` Tags](#styling-with-classes-and-global-style-tags)
+- [Dynamic Styles Based on State](#dynamic-styles-based-on-state)
+- [Removing and Replacing Styles](#removing-and-replacing-styles)
+- [Best Practices](#best-practices)
   - [Prefer Classes for Reusable Styles](#prefer-classes-for-reusable-styles)
   - [Use Inline Styles for Dynamic or One-off Styles](#use-inline-styles-for-dynamic-or-one-off-styles)
   - [Avoid Duplicating Inline Styles](#avoid-duplicating-inline-styles)
-- [6. Advanced: Styling Child Elements](#6-advanced-styling-child-elements)
-- [7. Example: Styled Component](#7-example-styled-component)
-- [8. Example: Dynamic Styles](#8-example-dynamic-styles)
-- [9. Example: Styling with State and Templates](#9-example-styling-with-state-and-templates)
-- [10. Common Pitfalls](#10-common-pitfalls)
-- [11. Reference: Style Methods](#11-reference-style-methods)
-- [12. Summary](#12-summary)
+- [Advanced: Styling Child Elements](#advanced-styling-child-elements)
+- [Example: Styled Component](#example-styled-component)
+- [Example: Dynamic Styles](#example-dynamic-styles)
+- [Example: Styling with State and Templates](#example-styling-with-state-and-templates)
+- [Common Pitfalls](#common-pitfalls)
+- [Reference: Style Methods](#reference-style-methods)
+- [Summary](#summary)
 
 ---
 
-## 1. Inline Styles with `.addStyle` and `.setStyle`
+## Inline Styles with `.addStyle` and `.setStyle`
 
 You can add styles directly to any tag using `.addStyle` (for a single property) or `.setStyle` (for multiple properties):
 
@@ -55,9 +55,9 @@ div('Bad').setStyle({
 
 ---
 
-## 2. Styling with Classes and `<style>` Tags
+## Styling with Classes and global `<style>` Tags
 
-For reusable or global styles, define a CSS class in a `<style>` tag and use `.addClass`:
+For global styles, define a CSS class in a `<style>` tag and use `.addClass`:
 
 ```ts
 tag('(head)').append(style({
@@ -73,15 +73,12 @@ tag('(head)').append(style({
 const FancyBox = () => div('Reusable!').addClass('fancy');
 ```
 
-**Good Practice:**  
-Use classes for components that are reused often.
-
 **Bad Practice:**  
 Avoid duplicating inline styles for every instance of a component.
 
 ---
 
-## 3. Dynamic Styles Based on State
+## Dynamic Styles Based on State
 
 Cardboard.js makes it easy to update styles reactively using `.styleIf`, `.styleIfNot`, `.stylesIf`, and `.stylesIfNot`:
 
@@ -112,7 +109,7 @@ div('Toggle me')
 
 ---
 
-## 4. Removing and Replacing Styles
+## Removing and Replacing Styles
 
 - `.rmStyle('property')` — Removes a style property.
 - `.replaceClass('old', 'new')` — Replaces a class.
@@ -127,18 +124,28 @@ div('Toggle highlight')
 
 ---
 
-## 5. Best Practices
+## Best Practices
 
 ### Prefer Classes for Reusable Styles
 
 If you have a component used in many places, define a class and use `.addClass`. This keeps your DOM cleaner and improves performance.
 
 ```ts
-// Good
+// ❌ Bad
+const Card = (content) => div(content).setStyle({ ... });
+
+// ✅ Good
 tag('(head)').append(style({
-    '.card': { boxShadow: '0 2px 8px #aaa', padding: '16px', borderRadius: '8px' }
+    '.card': { ... }
 }));
 const Card = (content) => div(content).addClass('card');
+```
+
+You can also use the `.styled` method on the tag to accomplish the same thing in a more direct way:
+
+```ts
+// ✅ Better ✅
+const Card = (content) => div(content).styled({ ... });
 ```
 
 ### Use Inline Styles for Dynamic or One-off Styles
@@ -157,7 +164,7 @@ Don't repeat the same inline style across many components. Use classes instead.
 
 ---
 
-## 6. Advanced: Styling Child Elements
+## Advanced: Styling Child Elements
 
 You can style child elements using nested selectors in your style object:
 
@@ -176,11 +183,11 @@ style({
 
 ---
 
-## 7. Example: Styled Component
+## Example: Styled Component
 
 ```ts
-tag('(head)').append(style({
-    '.styled_thing': {
+const StyledThing = () => div('This is a styled component')
+    .styled({
         backgroundColor: 'lightblue',
         padding: '10px',
         borderRadius: '5px',
@@ -190,10 +197,7 @@ tag('(head)').append(style({
         color: 'darkslategray',
         textAlign: 'center',
         margin: '10px 0',
-    }
-}));
-
-const StyledThing = () => div('This is a styled component').addClass('styled_thing');
+    });
 
 init().append(
     StyledThing(),
@@ -203,7 +207,7 @@ init().append(
 
 ---
 
-## 8. Example: Dynamic Styles
+## Example: Dynamic Styles
 
 ```ts
 const isWarning = state(false);
@@ -220,7 +224,7 @@ init().append(WarningBox());
 
 ---
 
-## 9. Example: Styling with State and Templates
+## Example: Styling with State and Templates
 
 ```ts
 const count = state(0);
@@ -234,36 +238,36 @@ button()
 
 ---
 
-## 10. Common Pitfalls
+## Common Pitfalls
 
 - **Don't use inline styles for every instance of a reusable component.**  
     This can lead to performance issues and messy DOM.
-- **Don't forget to use `.addClass` for global styles.**
+- **Don't forget to use `.addClass` or `.styled` for global styles.**
 - **Avoid mixing too many style methods on the same element.**  
     Prefer `.setStyle` for multiple properties.
 
 ---
 
-## 11. Reference: Style Methods
+## Reference: Style Methods
 
-| Method                | Description                                      |
-|-----------------------|--------------------------------------------------|
-| `.addStyle(k, v)`     | Add a single style property                      |
-| `.setStyle(obj)`      | Set multiple style properties                    |
-| `.rmStyle(...keys)`   | Remove one or more style properties              |
-| `.hasStyle(...keys)`  | Check if element has given style(s)              |
-| `.styleIf(...)`       | Add style if observable is truthy                |
-| `.styleIfNot(...)`    | Add style if observable is falsy                 |
-| `.stylesIf(...)`      | Add multiple styles if observable is truthy      |
-| `.stylesIfNot(...)`   | Add multiple styles if observable is falsy       |
-| `.addClass(name)`     | Add a class                                      |
-| `.rmClass(name)`      | Remove a class                                   |
-| `.replaceClass(a, b)` | Replace class `a` with `b`                       |
-| `.toggleClass(name)`  | Toggle a class                                   |
+| Method                | Description                                 |
+| --------------------- | ------------------------------------------- |
+| `.addStyle(k, v)`     | Add a single style property                 |
+| `.setStyle(obj)`      | Set multiple style properties               |
+| `.rmStyle(...keys)`   | Remove one or more style properties         |
+| `.hasStyle(...keys)`  | Check if element has given style(s)         |
+| `.styleIf(...)`       | Add style if observable is truthy           |
+| `.styleIfNot(...)`    | Add style if observable is falsy            |
+| `.stylesIf(...)`      | Add multiple styles if observable is truthy |
+| `.stylesIfNot(...)`   | Add multiple styles if observable is falsy  |
+| `.addClass(name)`     | Add a class                                 |
+| `.rmClass(name)`      | Remove a class                              |
+| `.replaceClass(a, b)` | Replace class `a` with `b`                  |
+| `.toggleClass(name)`  | Toggle a class                              |
 
 ---
 
-## 12. Summary
+## Summary
 
 - Use `.setStyle` and `.addStyle` for quick, dynamic, or one-off styles.
 - Use classes and `<style>` for reusable, global, or shared styles.
