@@ -19,9 +19,6 @@ Welcome to Cardboard.js! This guide will walk you through the basics of setting 
 
 ## Installation
 
-Currently, Cardboard.js is not on NPM or CDNs. This is a priority, will work on it soon.  
-For now, you can install it directly from GitHub:
-
 ```sh
 npm install @nkeff/cardboard-js
 ```
