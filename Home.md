@@ -10,7 +10,8 @@ For a guided experience, you're in the right place! Use the sidebar to navigate 
 
 ## 🚀 Get Started
 
-*   **[Getting Started Guide](https://github.com/nombrekeff/cardboard-js/wiki/Getting-Started)**: Your first stop to install, set up, and build a basic app.
+* **[Getting Started Guide](https://github.com/nombrekeff/cardboard-js/wiki/Getting-Started)**: Your first stop to install, set up, and build a basic app.
+* **[Start from Template](https://github.com/new?template_name=cardboard-js-template&template_owner=nombrekeff)**: Clone the cardboard-js-template and start building immediately.
 
 ## 📖 Learn More
 
