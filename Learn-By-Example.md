@@ -399,7 +399,7 @@ This example uses the `.styled()` method to apply a CSS class with the given sty
 
 > See: [styled](https://nombrekeff.github.io/cardboard-js/classes/tag.CTag.html#styled)
 
-[↑ Go to top](#more-on-styling)
+[↑ Go to top](#the-best-way-to-learn-is-by-example-)
 
 ---
 
@@ -427,7 +427,7 @@ Here, a global style is defined using the `style` tag and then applied via `addC
 
 > See: [style tag](https://nombrekeff.github.io/cardboard-js/functions/all-tags.allTags.html#style)
 
-[↑ Go to top](#more-on-styling)
+[↑ Go to top](#the-best-way-to-learn-is-by-example-)
 
 ---
 
