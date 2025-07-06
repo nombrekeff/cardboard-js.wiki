@@ -22,6 +22,7 @@ Welcome to Cardboard.js! This guide will walk you through the basics of setting 
 ```sh
 npm install @nkeff/cardboard-js
 ```
+[↑ Go to top](#table-of-contents)
 
 ## Importing Cardboard.js
 
@@ -56,6 +57,7 @@ For quick experiments or simpler setups, you can include the bundled file. Make 
   // Now you can use div(), p(), button(), etc.
 </script>
 ```
+[↑ Go to top](#table-of-contents)
 
 ## Initializing Your Application
 
@@ -86,6 +88,7 @@ root.append(
 > ```ts
 > const { div, p, span, button, input, style, a, hr } = allTags;
 > ```
+[↑ Go to top](#table-of-contents)
 
 ## Creating and Manipulating Elements
 
@@ -97,6 +100,7 @@ Simply call the function corresponding to the HTML tag you want:
 const myParagraph = p('This is a paragraph.');
 const myButton = button('Click Me');
 ```
+[↑ Go to top](#table-of-contents)
 
 ### Adding Classes and Styles
 ```ts
@@ -122,6 +126,7 @@ root.append(styledDiv, styledParagraph);
 ```
 > ❕**Note:** While you can use inline styles (`tag.addStyle, tag.setStyle`, etc...), like in HTML, use them sparely as it might lead to performance issues. 
 > If the styles are going to be used multiple times, consider [adding a style block](./Styling.md) to the head.
+[↑ Go to top](#table-of-contents)
 
 ### Setting Attributes
 ```ts
@@ -141,6 +146,7 @@ const myImage = img()
 root.append(myInput, myImage);
 ```
 For a full guide, see [Tag Manipulation](https://github.com/nombrekeff/cardboard-js/wiki/Manipulating-Tags).
+[↑ Go to top](#table-of-contents)
 
 ## Using Mount Points
 
@@ -184,6 +190,7 @@ getMountPoint().append(p("I'm also a child of 'my-container'."));
 ```
 > - The `<tag>.mount()` method on a tag builder adds it to the *current* mount point.
 > - `mountPoint(someTag)` sets `someTag` to *be* the current mount point.
+[↑ Go to top](#table-of-contents)
 
 ### Nesting and Switching Mount Points
 You can change the mount point as needed, and use `restoreMountPoint()` to go back to the previous one. This is useful for building nested structures.
@@ -211,6 +218,7 @@ restoreMountPoint(); // Current mount point is now 'rootTag' again
 p.mount("I'm at the root level now!"); // Mount p to rootTag
 ```
 Learn more in the [Mount Points Guide](./Mount-Points).
+[↑ Go to top](#table-of-contents)
 
 ## Building a Simple Component with State
 
@@ -244,6 +252,7 @@ This example demonstrates:
 - An event handler (`.clicked()`) that modifies the state.
 
 Explore more about [State](./State) and [Reusable Components](./Reusable-Components).
+[↑ Go to top](#table-of-contents)
 
 ## Next Steps
 

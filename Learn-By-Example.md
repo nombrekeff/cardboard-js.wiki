@@ -48,6 +48,8 @@ const root = init({ selector: '#app-root' });
 
 This is the first step in any Cardboard app. The [`init`](https://nombrekeff.github.io/cardboard-js/functions/cardboard.init.html) function returns the root element for your UI.
 
+[↑ Go to top](#cardboard-basics)
+
 ---
 
 #### 1. Creating a tag
@@ -65,6 +67,8 @@ init().append(
 ```
 
 - [`allTags`](https://nombrekeff.github.io/cardboard-js/functions/all-tags.allTags.html) provides factory functions for all standard HTML tags.
+
+[↑ Go to top](#cardboard-basics)
 
 ---
 
@@ -87,6 +91,8 @@ init().append(
 
 > See: [Managing Text](./Managing-Text.md)
 
+[↑ Go to top](#cardboard-basics)
+
 ---
 
 #### 3. Creating nested elements
@@ -108,6 +114,8 @@ init().append(
 
 > See: [Tags](https://nombrekeff.github.io/cardboard-js/classes/tag.CTag.html)
 
+[↑ Go to top](#cardboard-basics)
+
 ---
 
 #### 4. Setting attributes
@@ -124,6 +132,8 @@ init().append(
 ```
 
 > See: [Manipulating Tags](./Manipulating-Tags.md#setattrs)
+
+[↑ Go to top](#cardboard-basics)
 
 ---
 
@@ -142,6 +152,8 @@ init().append(box);
 ```
 
 > See: [Manipulating Tags](./Manipulating-Tags.md#addclass)
+
+[↑ Go to top](#cardboard-basics)
 
 ---
 
@@ -165,6 +177,8 @@ init().append(
 
 > See: [Styling](./Styling.md)
 
+[↑ Go to top](#cardboard-basics)
+
 ---
 
 #### 7. Adding event listeners
@@ -183,6 +197,8 @@ init().append(
 ```
 
 > See: [.on](https://nombrekeff.github.io/cardboard-js/classes/tag.CTag.html#on), [once](https://nombrekeff.github.io/cardboard-js/classes/tag.CTag.html#once), [when](https://nombrekeff.github.io/cardboard-js/classes/tag.CTag.html#when)
+
+[↑ Go to top](#cardboard-basics)
 
 ---
 
@@ -207,6 +223,8 @@ init().append(
 ```
 
 > See: [State](./State.md)
+
+[↑ Go to top](#advanced-cardboard)
 
 ---
 
@@ -236,6 +254,8 @@ init().append(
 
 > See: [Rendering Lists](./rendering-lists.md)
 
+[↑ Go to top](#advanced-cardboard)
+
 ---
 
 #### 3. Conditional rendering (show/hide elements)
@@ -258,6 +278,8 @@ init().append(
 
 > See: [Conditional Rendering](https://nombrekeff.github.io/cardboard-js/classes/tag.CTag.html#hideifnot)
 
+[↑ Go to top](#advanced-cardboard)
+
 ---
 
 #### 4. Two-way binding with input
@@ -278,6 +300,8 @@ init().append(
 ```
 
 > See: [State](./State.md)
+
+[↑ Go to top](#advanced-cardboard)
 
 ---
 
@@ -303,6 +327,8 @@ init().append(
 ```
 
 > See: [Styling](./Styling.md)
+
+[↑ Go to top](#advanced-cardboard)
 
 ---
 
@@ -330,6 +356,8 @@ init().append(
 ```
 
 > See: [Reusable Components](https://nombrekeff.github.io/cardboard-js/classes/tag.CTag.html)
+
+[↑ Go to top](#advanced-cardboard)
 
 ---
 
@@ -371,6 +399,8 @@ This example uses the `.styled()` method to apply a CSS class with the given sty
 
 > See: [styled](https://nombrekeff.github.io/cardboard-js/classes/tag.CTag.html#styled)
 
+[↑ Go to top](#more-on-styling)
+
 ---
 
 #### 8. Adding global styles with the `style` tag
@@ -397,6 +427,8 @@ Here, a global style is defined using the `style` tag and then applied via `addC
 
 > See: [style tag](https://nombrekeff.github.io/cardboard-js/functions/all-tags.allTags.html#style)
 
+[↑ Go to top](#more-on-styling)
+
 ---
 
 #### 9. Avoiding inline styles for performance
@@ -419,7 +451,6 @@ Define `.my-shared-style` in a global style block or with `.styled()`.
 ---
 
 > See also: [Styling Guide](./Styling.md), [styled](https://nombrekeff.github.io/cardboard-js/classes/tag.CTag.html#styled), [setStyle](https://nombrekeff.github.io/cardboard-js/classes/tag.CTag.html#setstyle)
-
 
 ### More examples
 * [Examples](./Examples.md)
