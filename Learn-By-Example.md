@@ -48,7 +48,7 @@ const root = init({ selector: '#app-root' });
 
 This is the first step in any Cardboard app. The [`init`](https://nombrekeff.github.io/cardboard-js/functions/cardboard.init.html) function returns the root element for your UI.
 
-[↑ Go to top](#cardboard-basics)
+[↑ Go to top](#the-best-way-to-learn-is-by-example)
 
 ---
 
@@ -68,7 +68,7 @@ init().append(
 
 - [`allTags`](https://nombrekeff.github.io/cardboard-js/functions/all-tags.allTags.html) provides factory functions for all standard HTML tags.
 
-[↑ Go to top](#cardboard-basics)
+[↑ Go to top](#the-best-way-to-learn-is-by-example)
 
 ---
 
@@ -91,7 +91,7 @@ init().append(
 
 > See: [Managing Text](./Managing-Text.md)
 
-[↑ Go to top](#cardboard-basics)
+[↑ Go to top](#the-best-way-to-learn-is-by-example)
 
 ---
 
@@ -114,7 +114,7 @@ init().append(
 
 > See: [Tags](https://nombrekeff.github.io/cardboard-js/classes/tag.CTag.html)
 
-[↑ Go to top](#cardboard-basics)
+[↑ Go to top](#the-best-way-to-learn-is-by-example)
 
 ---
 
@@ -133,7 +133,7 @@ init().append(
 
 > See: [Manipulating Tags](./Manipulating-Tags.md#setattrs)
 
-[↑ Go to top](#cardboard-basics)
+[↑ Go to top](#the-best-way-to-learn-is-by-example)
 
 ---
 
@@ -153,7 +153,7 @@ init().append(box);
 
 > See: [Manipulating Tags](./Manipulating-Tags.md#addclass)
 
-[↑ Go to top](#cardboard-basics)
+[↑ Go to top](#the-best-way-to-learn-is-by-example)
 
 ---
 
@@ -177,7 +177,7 @@ init().append(
 
 > See: [Styling](./Styling.md)
 
-[↑ Go to top](#cardboard-basics)
+[↑ Go to top](#the-best-way-to-learn-is-by-example)
 
 ---
 
@@ -198,7 +198,7 @@ init().append(
 
 > See: [.on](https://nombrekeff.github.io/cardboard-js/classes/tag.CTag.html#on), [once](https://nombrekeff.github.io/cardboard-js/classes/tag.CTag.html#once), [when](https://nombrekeff.github.io/cardboard-js/classes/tag.CTag.html#when)
 
-[↑ Go to top](#cardboard-basics)
+[↑ Go to top](#the-best-way-to-learn-is-by-example)
 
 ---
 
