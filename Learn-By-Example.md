@@ -224,7 +224,7 @@ init().append(
 
 > See: [State](./State.md)
 
-[↑ Go to top](#advanced-cardboard)
+[↑ Go to top](#the-best-way-to-learn-is-by-example-)
 
 ---
 
@@ -254,7 +254,7 @@ init().append(
 
 > See: [Rendering Lists](./rendering-lists.md)
 
-[↑ Go to top](#advanced-cardboard)
+[↑ Go to top](#the-best-way-to-learn-is-by-example-)
 
 ---
 
@@ -278,7 +278,7 @@ init().append(
 
 > See: [Conditional Rendering](https://nombrekeff.github.io/cardboard-js/classes/tag.CTag.html#hideifnot)
 
-[↑ Go to top](#advanced-cardboard)
+[↑ Go to top](#the-best-way-to-learn-is-by-example-)
 
 ---
 
@@ -301,7 +301,7 @@ init().append(
 
 > See: [State](./State.md)
 
-[↑ Go to top](#advanced-cardboard)
+[↑ Go to top](#the-best-way-to-learn-is-by-example-)
 
 ---
 
@@ -328,7 +328,7 @@ init().append(
 
 > See: [Styling](./Styling.md)
 
-[↑ Go to top](#advanced-cardboard)
+[↑ Go to top](#the-best-way-to-learn-is-by-example-)
 
 ---
 
@@ -357,7 +357,7 @@ init().append(
 
 > See: [Reusable Components](https://nombrekeff.github.io/cardboard-js/classes/tag.CTag.html)
 
-[↑ Go to top](#advanced-cardboard)
+[↑ Go to top](#the-best-way-to-learn-is-by-example-)
 
 ---
 
