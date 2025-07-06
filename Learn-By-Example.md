@@ -453,4 +453,4 @@ Define `.my-shared-style` in a global style block or with `.styled()`.
 > See also: [Styling Guide](./Styling.md), [styled](https://nombrekeff.github.io/cardboard-js/classes/tag.CTag.html#styled), [setStyle](https://nombrekeff.github.io/cardboard-js/classes/tag.CTag.html#setstyle)
 
 ### More examples
-* [Examples](./Examples.md)
+* [Examples](./Examples)
