@@ -1,6 +1,6 @@
 ### The best way to learn is by example. <!-- omit in toc -->
 
-This guide shows practical examples and explanations for the basics of Cardboard, a minimal JavaScript UI library for building web apps without HTML or JSX.
+This guide shows practical examples and explanations for the basics of Cardboard.
 
 - [Cardboard Basics](#cardboard-basics)
     - [0. Initializing Cardboard](#0-initializing-cardboard)
