@@ -22,6 +22,7 @@ This guide shows practical examples and explanations for the basics of Cardboard
     - [7. Using `.styled()` for reusable component styles](#7-using-styled-for-reusable-component-styles)
     - [8. Adding global styles with the `style` tag](#8-adding-global-styles-with-the-style-tag)
     - [9. Avoiding inline styles for performance](#9-avoiding-inline-styles-for-performance)
+  - [More examples](#more-examples)
 
 ---
 
@@ -420,3 +421,5 @@ Define `.my-shared-style` in a global style block or with `.styled()`.
 > See also: [Styling Guide](./Styling.md), [styled](https://nombrekeff.github.io/cardboard-js/classes/tag.CTag.html#styled), [setStyle](https://nombrekeff.github.io/cardboard-js/classes/tag.CTag.html#setstyle)
 
 
+### More examples
+* [Examples](./Examples.md)

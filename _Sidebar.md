@@ -2,7 +2,7 @@
 
 ### [Dip your toes](./Getting-Started)
 * [Getting Started](./Getting-Started)
-* [Examples](./Examples)
+* [Learn by Example](./Learn-By-Example.md)
 * [Technical Docs](https://nombrekeff.github.io/cardboard-js/)
 
 ### [Up to the waste!](./Tags)
